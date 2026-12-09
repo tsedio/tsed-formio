@@ -9,14 +9,15 @@ export default {
   ],
   verifyConditions: [
     "@semantic-release/github",
-    "@semantic-release/npm",
+    // Packages are published by @tsed/monorepo-utils with npm trusted publishing (OIDC): no NPM_TOKEN to verify.
+    ["@semantic-release/npm", { npmPublish: false }],
     "@tsed/monorepo-utils/semantic-release",
     "semantic-release-slack-bot"
   ],
   analyzeCommits: ["@semantic-release/commit-analyzer"],
   verifyRelease: [],
   generateNotes: ["@semantic-release/release-notes-generator"],
-  prepare: ["@semantic-release/npm", "@tsed/monorepo-utils/semantic-release"],
+  prepare: [["@semantic-release/npm", { npmPublish: false }], "@tsed/monorepo-utils/semantic-release"],
   publish: ["@tsed/monorepo-utils/semantic-release", "@semantic-release/github"],
   success: [
     "@semantic-release/github",

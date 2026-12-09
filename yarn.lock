@@ -5021,15 +5021,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tsed/monorepo-utils@npm:3.0.0":
-  version: 3.0.0
-  resolution: "@tsed/monorepo-utils@npm:3.0.0"
+"@tsed/monorepo-utils@npm:3.3.4":
+  version: 3.3.4
+  resolution: "@tsed/monorepo-utils@npm:3.3.4"
   dependencies:
     "@samverschueren/stream-to-observable": "npm:>=0.3.1"
     "@typescript-eslint/typescript-estree": "npm:>=6.20.0"
-    any-observable: "npm:>=0.5.1"
+    any-observable: "npm:^0.6.0"
     axios: "npm:>=1.6.7"
     chalk: "npm:>=5.3.0"
+    cli-table3: "npm:^0.6.5"
     commander: "npm:>=12.0.0"
     execa: "npm:>=8.0.1"
     fancy-log: "npm:>=1.3.3"
@@ -5050,7 +5051,7 @@ __metadata:
     semantic-release: ">=19"
   bin:
     monorepo: bin/monorepo.js
-  checksum: 10c0/ed80c49d0b82d6a087ae8a7709ccfeb68e7c2deee4c2d058cac3905f0b9dd05f95d723ae0a2e09a44eea14bdd95a986e2104c4d2b6503858f9ffcc81c93aac0e
+  checksum: 10c0/62095a1bcf43bfecc7cc4940e0a60d28c9750ff8204ba8eacee24cb7d1b703240d561e921b9c0e9804e519a8f90d6592de7016432c51699713d2d761def20404
   languageName: node
   linkType: hard
 
@@ -5133,7 +5134,7 @@ __metadata:
     "@testing-library/jest-dom": "npm:6.5.0"
     "@testing-library/react": "npm:16.1.0"
     "@testing-library/user-event": "npm:14.5.2"
-    "@tsed/monorepo-utils": "npm:3.0.0"
+    "@tsed/monorepo-utils": "npm:3.3.4"
     "@types/ejs": "npm:^3.0.5"
     "@types/jest": "npm:27.0.2"
     "@types/lodash": "npm:4.14.168"
@@ -6454,22 +6455,22 @@ __metadata:
   languageName: node
   linkType: hard
 
-"any-observable@npm:>=0.5.1":
-  version: 0.5.1
-  resolution: "any-observable@npm:0.5.1"
+"any-observable@npm:^0.3.0":
+  version: 0.3.0
+  resolution: "any-observable@npm:0.3.0"
+  checksum: 10c0/104c2b79c2ac7e6c75b35f8fd62babf73015668f22bd25336c6f848350d91f9e7daf2fddbf1c1b76fe795e89fbc91b49f70a2aec5c69f1acf0562c344f36042b
+  languageName: node
+  linkType: hard
+
+"any-observable@npm:^0.6.0":
+  version: 0.6.0
+  resolution: "any-observable@npm:0.6.0"
   peerDependenciesMeta:
     rxjs:
       optional: true
     zen-observable:
       optional: true
-  checksum: 10c0/df51c63854819fc7b69e7ba22d37f63bd2aa116aef944aa45469476f5182f1489a56a3072f8eaaac78d7077b7343fbf6ae7d37a3759913d9c10e00256089706d
-  languageName: node
-  linkType: hard
-
-"any-observable@npm:^0.3.0":
-  version: 0.3.0
-  resolution: "any-observable@npm:0.3.0"
-  checksum: 10c0/104c2b79c2ac7e6c75b35f8fd62babf73015668f22bd25336c6f848350d91f9e7daf2fddbf1c1b76fe795e89fbc91b49f70a2aec5c69f1acf0562c344f36042b
+  checksum: 10c0/4fc352ae15bc61da5e98d8b706004394f07b2ee9ef719848ea5320d1f71ebfc259668749bda15417696b1245bbd9f332024dd62ecca16b24d549d4c7c438f33a
   languageName: node
   linkType: hard
 
@@ -7566,6 +7567,19 @@ __metadata:
     "@colors/colors":
       optional: true
   checksum: 10c0/39e580cb346c2eaf1bd8f4ff055ae644e902b8303c164a1b8894c0dc95941f92e001db51f49649011be987e708d9fa3183ccc2289a4d376a057769664048cc0c
+  languageName: node
+  linkType: hard
+
+"cli-table3@npm:^0.6.5":
+  version: 0.6.5
+  resolution: "cli-table3@npm:0.6.5"
+  dependencies:
+    "@colors/colors": "npm:1.5.0"
+    string-width: "npm:^4.2.0"
+  dependenciesMeta:
+    "@colors/colors":
+      optional: true
+  checksum: 10c0/d7cc9ed12212ae68241cc7a3133c52b844113b17856e11f4f81308acc3febcea7cc9fd298e70933e294dd642866b29fd5d113c2c098948701d0c35f09455de78
   languageName: node
   linkType: hard
 
