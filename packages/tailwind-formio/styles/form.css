@@ -33,8 +33,8 @@ select.form-control {
   }
 }
 
-
-.form-control:disabled, .form-control[readonly] {
+.form-control:disabled,
+.form-control[readonly] {
   @apply bg-gray-200 border-transparent shadow-none;
 }
 
@@ -58,7 +58,8 @@ select.form-control {
 }
 
 .has-error {
-  label, .error {
+  label,
+  .error {
     @apply text-red-600;
   }
 
@@ -89,7 +90,8 @@ textarea.form-control::placeholder {
   border-color: var(--color-blue-600);
 }
 
-.form-control:disabled, .form-control[readonly] {
+.form-control:disabled,
+.form-control[readonly] {
   @apply bg-gray-300 opacity-100;
 }
 
@@ -158,4 +160,3 @@ textarea.form-control {
     @apply border-gray-300 mx-20 mb-5;
   }
 }
-

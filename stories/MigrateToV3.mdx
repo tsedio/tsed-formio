@@ -1,7 +1,7 @@
-import {Meta} from '@storybook/addon-docs/blocks'
-import {StoryBanner} from './home/StoryBanner.jsx'
+import { Meta } from "@storybook/addon-docs/blocks";
+import { StoryBanner } from "./home/StoryBanner.jsx";
 
-<Meta title="Migration/Migrate to v3"/>
+<Meta title='Migration/Migrate to v3' />
 
 <StoryBanner />
 
@@ -54,16 +54,18 @@ This page summarises the delta between `@tsed/react-formio` v2 (master) and the 
 
 ### 4. Styling
 
-- Import the updated Tailwind preset:  
+- Import the updated Tailwind preset:
+
   ```ts
   // tailwind.config.ts
-  import {preset} from "@tsed/tailwind-formio";
+  import { preset } from "@tsed/tailwind-formio";
 
   export default {
     content: ["./src/**/*.{ts,tsx}"],
     presets: [preset]
   };
   ```
+
 - Include lucide icon fonts or use your own mapping via `@tsed/tailwind-formio/src/templates/tailwind/icon`.
 
 ### 5. Verification

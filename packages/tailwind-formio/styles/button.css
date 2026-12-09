@@ -3,15 +3,18 @@
   text-decoration: none;
   user-select: none;
 
-  > span.bx, > span.fa {
+  > span.bx,
+  > span.fa {
     @apply mx-2;
   }
 
-  > span.bx:first-child, > span.fa:first-child {
+  > span.bx:first-child,
+  > span.fa:first-child {
     @apply ml-0;
   }
 
-  > span.bx:last-child, > span.fa:last-child {
+  > span.bx:last-child,
+  > span.fa:last-child {
     @apply mr-0;
   }
 

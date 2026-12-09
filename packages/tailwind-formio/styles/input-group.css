@@ -5,7 +5,7 @@
   }
 }
 
-.input-group > .form-control:not([type=hidden]),
+.input-group > .form-control:not([type="hidden"]),
 .input-group > .form-control-plaintext,
 .input-group > .custom-select,
 .input-group > .custom-file {
@@ -47,7 +47,7 @@
   }
 }
 
-.input-group > [type=hidden]:first-child ~ .form-control {
+.input-group > [type="hidden"]:first-child ~ .form-control {
   @apply rounded-l-md;
 }
 

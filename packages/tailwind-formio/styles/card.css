@@ -26,7 +26,6 @@
 }
 
 .card-subtitle {
-
   margin-top: calc(-1 * calc(var(--spacing) * 2) / 2);
 }
 
@@ -55,7 +54,9 @@
     margin-bottom: 0 !important;
   }
 
-  .btn, .btn:focus, .btn:not(:disabled):not(.disabled):hover {
+  .btn,
+  .btn:focus,
+  .btn:not(:disabled):not(.disabled):hover {
     @apply w-full justify-start m-0 p-0 border-0 border-transparent bg-transparent font-normal text-gray-800 shadow-none;
   }
 
@@ -77,7 +78,6 @@
     @apply rounded-b-md;
   }
 }
-
 
 /* Header navs */
 
@@ -150,7 +150,7 @@
 
 /* Card groups */
 
-[ref=sidebar-groups],
+[ref="sidebar-groups"],
 .card-group {
   @apply flex flex-col;
 

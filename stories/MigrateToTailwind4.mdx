@@ -1,7 +1,7 @@
-import {Meta} from '@storybook/addon-docs/blocks'
-import {StoryBanner} from './home/StoryBanner.jsx'
+import { Meta } from "@storybook/addon-docs/blocks";
+import { StoryBanner } from "./home/StoryBanner.jsx";
 
-<Meta title="Migration/Migrate to Tailwind CSS v4"/>
+<Meta title='Migration/Migrate to Tailwind CSS v4' />
 
 <StoryBanner />
 
@@ -15,12 +15,12 @@ import {StoryBanner} from './home/StoryBanner.jsx'
 
 ## Breaking changes at a glance
 
-| Before (Tailwind v3) | After (Tailwind v4) |
-| --- | --- |
-| `@tsed/tailwind-formio/tailwind.preset` (JS preset) | `@tsed/tailwind-formio/theme.css` (`@theme` variables) |
-| `tailwind.config.js` with `presets`, `content`, `darkMode` | No config file: `@import`, `@source`, `@custom-variant` |
-| `postcss.config.js` with `tailwindcss`, `autoprefixer`… | `@tailwindcss/vite` (or `@tailwindcss/postcss`) |
-| `@tailwind base; @tailwind components; @tailwind utilities;` | `@import "tailwindcss";` |
+| Before (Tailwind v3)                                         | After (Tailwind v4)                                     |
+| ------------------------------------------------------------ | ------------------------------------------------------- |
+| `@tsed/tailwind-formio/tailwind.preset` (JS preset)          | `@tsed/tailwind-formio/theme.css` (`@theme` variables)  |
+| `tailwind.config.js` with `presets`, `content`, `darkMode`   | No config file: `@import`, `@source`, `@custom-variant` |
+| `postcss.config.js` with `tailwindcss`, `autoprefixer`…      | `@tailwindcss/vite` (or `@tailwindcss/postcss`)         |
+| `@tailwind base; @tailwind components; @tailwind utilities;` | `@import "tailwindcss";`                                |
 
 ---
 

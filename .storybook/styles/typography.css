@@ -1,7 +1,9 @@
 /* In a layer so that Tailwind utilities (in `@layer utilities`) still win over these defaults */
 @layer base {
   body {
-    font-family: Source Sans Pro, sans-serif;
+    font-family:
+      Source Sans Pro,
+      sans-serif;
   }
 
   /* Commons styles */

@@ -1,6 +1,6 @@
-import { Meta} from '@storybook/addon-docs/blocks'
+import { Meta } from "@storybook/addon-docs/blocks";
 
-<Meta title="Tailwind theme"/>
+<Meta title='Tailwind theme' />
 
 # Tailwind theme
 
@@ -83,13 +83,13 @@ Now, we can configure formio to use the tailwind template in our React applicati
 So edit the `index.js` (or `index.ts`):
 
 ```js
-import React from 'react';
-import ReactDOM from 'react-dom';
+import React from "react";
+import ReactDOM from "react-dom";
 import { Formio, Templates } from "@tsed/react-formio";
 import tailwind from "@tsed/tailwind-formio";
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
+import "./index.css";
+import App from "./App";
+import reportWebVitals from "./reportWebVitals";
 
 Formio.use(tailwind);
 Templates.framework = "tailwind";
@@ -98,7 +98,7 @@ ReactDOM.render(
   <React.StrictMode>
     <App />
   </React.StrictMode>,
-  document.getElementById('root')
+  document.getElementById("root")
 );
 
 // If you want to start measuring performance in your app, pass a function
