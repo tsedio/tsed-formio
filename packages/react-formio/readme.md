@@ -8,7 +8,7 @@
 
 [![Build & Release](https://github.com/tsedio/tsed-formio/actions/workflows/build.yml/badge.svg)](https://github.com/tsedio/tsed-formio/actions/workflows/build.yml)
 [![semantic-release](https://img.shields.io/badge/%20%20%F0%9F%93%A6%F0%9F%9A%80-semantic--release-e10079.svg)](https://github.com/semantic-release/semantic-release)
-[![code style: prettier](https://img.shields.io/badge/code_style-prettier-ff69b4.svg?style=flat-square)](https://github.com/prettier/prettier)
+[![code style: oxfmt](https://img.shields.io/badge/code_style-oxfmt-ff69b4.svg?style=flat-square)](https://oxc.rs/docs/guide/usage/formatter)
 [![backers](https://opencollective.com/tsed/tiers/badge.svg)](https://opencollective.com/tsed)
 
 </div>
@@ -133,9 +133,7 @@ store the instance from `onFormReady` and call `instance.setSubmission()` from y
 <Form
   form={{
     display: "form",
-    components: [
-      /* ... */
-    ]
+    components: [/* ... */]
   }}
   defaultSubmission={{ data: { firstName: "John" } }}
   onChange={(changed) => setData(changed.data)}
