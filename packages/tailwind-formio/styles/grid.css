@@ -8,15 +8,17 @@
   width: device-width;
 }
 
-html {
-  box-sizing: border-box;
-  -ms-overflow-style: scrollbar;
-}
+@layer base {
+  html {
+    box-sizing: border-box;
+    -ms-overflow-style: scrollbar;
+  }
 
-*,
-*::before,
-*::after {
-  box-sizing: inherit;
+  *,
+  *::before,
+  *::after {
+    box-sizing: inherit;
+  }
 }
 
 /*.container {
