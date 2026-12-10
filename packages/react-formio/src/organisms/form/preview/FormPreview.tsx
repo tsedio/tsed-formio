@@ -14,8 +14,8 @@ export function FormPreview({ form, ...props }: FormPreviewProps) {
   const FCard = getComponent<typeof Card>("Card");
 
   return (
-    <div className='form-preview bg-gray-500'>
-      <FCard label={t(form.title || "")} className={"shadow-sm"}>
+    <div className='form-preview bg-formio-gray-500'>
+      <FCard label={t(form.title || "")} className={"shadow-formio-sm"}>
         <Form form={form} options={{ i18n: props.i18n }} />
       </FCard>
     </div>

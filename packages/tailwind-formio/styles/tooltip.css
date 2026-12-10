@@ -77,7 +77,8 @@
 }
 
 .tooltip-inner {
-  @apply text-white text-center text-sm bg-black rounded-xs max-w-xs;
+  @apply text-white text-center text-sm bg-black rounded-formio-xs;
+  max-width: 20rem;
   padding-inline: calc(var(--formio-spacing) * 2);
   padding-block: var(--formio-spacing);
 }

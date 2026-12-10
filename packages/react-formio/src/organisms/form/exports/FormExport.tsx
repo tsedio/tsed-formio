@@ -21,7 +21,7 @@ export function FormExport({ onClick, ...props }: FormExportProps) {
             label={
               (
                 <span className={"flex items-center"}>
-                  <Icon name={"detail"} className={"formio-icon-label text-secondary"} /> {t(`Export schema`)}
+                  <Icon name={"detail"} className={"formio-icon-label text-formio-secondary"} /> {t(`Export schema`)}
                 </span>
               ) as any
             }
@@ -39,7 +39,7 @@ export function FormExport({ onClick, ...props }: FormExportProps) {
             label={
               (
                 <span className={"flex items-center"}>
-                  <Icon name={"data"} className={"formio-icon-label text-secondary"} /> {t(`Export submissions`)}
+                  <Icon name={"data"} className={"formio-icon-label text-formio-secondary"} /> {t(`Export submissions`)}
                 </span>
               ) as any
             }

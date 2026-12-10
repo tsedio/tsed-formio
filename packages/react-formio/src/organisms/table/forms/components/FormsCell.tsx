@@ -18,12 +18,12 @@ export function FormsCell(
 
   return (
     <div className={"forms-cell"}>
-      <h4 className={"text-primary text-lg flex forms-cell-title items-center"}>
-        <i className={cx(iconClass(undefined, "server"), "text-secondary")} />
+      <h4 className={"text-formio-primary text-lg flex forms-cell-title items-center"}>
+        <i className={cx(iconClass(undefined, "server"), "text-formio-secondary")} />
         <span>{form.title}</span>
       </h4>
 
-      <ul className='reset-list text-gray-500'>
+      <ul className='reset-list text-formio-gray-500'>
         <li className={"text-sm"}>Name: {form.name || form.machineName}</li>
         <li className='forms-cell-tags flex'>
           <span className='badge bg-light flex forms-cell-badge'>
@@ -34,7 +34,7 @@ export function FormsCell(
           {(form.tags || []).map((tag, index) => (
             <button
               key={index}
-              className='badge badge-hover bg-secondary flex forms-cell-badge'
+              className='badge badge-hover bg-formio-secondary flex forms-cell-badge'
               onClick={stopPropagationWrapper(() => {
                 // props.setFilter("tags", tag);
                 // props.gotoPage(0);

@@ -1,5 +1,5 @@
 .input-group {
-  @apply flex relative flex-wrap items-stretch w-full shadow-xs rounded-sm;
+  @apply flex relative flex-wrap items-stretch w-full shadow-formio-xs rounded-formio-sm;
   > .choices {
     @apply flex-1 mb-0;
   }
@@ -58,7 +58,7 @@
 }
 
 .input-group > [type="hidden"]:first-child ~ .form-control {
-  @apply rounded-l-md;
+  @apply rounded-l-formio-md;
 }
 
 .input-group > .custom-file {
@@ -103,7 +103,7 @@
 }
 
 .input-group-text {
-  @apply flex items-center m-0 text-base font-normal text-gray-700 text-center whitespace-nowrap bg-gray-200 border-solid border-1 border-gray-300 rounded-md;
+  @apply flex items-center m-0 text-base font-normal text-formio-gray-700 text-center whitespace-nowrap bg-formio-gray-200 border-solid border-1 border-formio-gray-300 rounded-formio-md;
   padding-inline: calc(var(--formio-spacing) * 3);
   padding-block: var(--formio-spacing);
 

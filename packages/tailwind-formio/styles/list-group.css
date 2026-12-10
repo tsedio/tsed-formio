@@ -15,11 +15,11 @@ list items. Includes an extra `.active` modifier class for selected items.
   text-align: inherit; /* For `<button>`s (anchors inherit) */
   &:hover,
   &:focus {
-    @apply z-1 text-gray-700 bg-gray-100;
+    @apply z-1 text-formio-gray-700 bg-formio-gray-100;
   }
 
   &:active {
-    @apply z-1 text-gray-900 bg-white;
+    @apply z-1 text-formio-gray-900 bg-white;
   }
 }
 
@@ -28,29 +28,29 @@ Use on `li`s or `div`s within the `.list-group` parent.
 */
 
 .list-group-item {
-  @apply relative block -mb-px bg-white border-1 border-solid border-gray-300;
+  @apply relative block -mb-px bg-white border-1 border-solid border-formio-gray-300;
   padding-inline: calc(var(--formio-spacing) * 4);
   padding-block: calc(var(--formio-spacing) * 2);
 
   &.list-group-header {
-    @apply bg-gray-200;
+    @apply bg-formio-gray-200;
   }
 
   &:first-child {
-    @apply rounded-t-sm;
+    @apply rounded-t-formio-sm;
   }
 
   &:last-child {
-    @apply mb-0 rounded-b-sm;
+    @apply mb-0 rounded-b-formio-sm;
   }
 
   &.disabled,
   &:disabled {
-    @apply text-gray-600 bg-white;
+    @apply text-formio-gray-600 bg-white;
   }
 
   &.active {
-    @apply z-2  text-white bg-primary border-primary;
+    @apply z-2 text-white bg-formio-primary border-formio-primary;
   }
 }
 
@@ -93,7 +93,7 @@ useful within other components (e.g., cards).
 
 .list-group-flush {
   .list-group-item {
-    @apply border-l-0 border-r-0 rounded-sm;
+    @apply border-l-0 border-r-0 rounded-formio-sm;
 
     &:last-child {
       @apply -mb-px;

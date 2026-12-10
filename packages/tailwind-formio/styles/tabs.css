@@ -18,10 +18,10 @@
 }
 
 .tw-tabs__header-border {
-  @apply border-b-1 border-gray-300 absolute bottom-0 left-0 right-0 z-1;
+  @apply border-b-1 border-formio-gray-300 absolute bottom-0 left-0 right-0 z-1;
 }
 .tw-tabs__button {
-  @apply flex items-center border-1 border-b-0 border-gray-300 relative outline-hidden focus:outline-hidden bg-gray-100 text-gray-700 hover:text-secondary focus:text-secondary;
+  @apply flex items-center border-1 border-b-0 border-formio-gray-300 relative outline-hidden focus:outline-hidden bg-formio-gray-100 text-formio-gray-700 hover:text-formio-secondary focus:text-formio-secondary;
   padding-inline: calc(var(--formio-spacing) * 4);
   padding-block: calc(var(--formio-spacing) * 2);
 }
@@ -43,16 +43,16 @@
   @apply z-2;
 }
 .tw-tabs__button-wrapper.-active .tw-tabs__button {
-  @apply text-primary bg-white;
+  @apply text-formio-primary bg-white;
 }
 .tw-tabs__button-wrapper.-active .tw-tabs__button-border {
-  @apply border-primary;
+  @apply border-formio-primary;
 }
 .tw-tabs__button-wrapper.-reverse .tw-tabs__button {
   @apply bg-white;
 }
 .tw-tabs__button-wrapper.-reverse .tw-tabs__button.-active {
-  @apply bg-gray-100;
+  @apply bg-formio-gray-100;
 }
 .tw-tabs__body {
   @apply grid grid-rows-1 overflow-hidden;

@@ -1,5 +1,6 @@
 /**
- * Custom colors of the theme, as declared in `theme.css`.
+ * Custom colors of the theme: defaults of the `--formio-color-primary-*` and `--formio-color-secondary-*` tokens (`theme.css`)
+ * and the `--color-primary-*` and `--color-secondary-*` keys of `legacy-theme.css`.
  * Keep both files in sync.
  */
 const primary = "hsla(208, 100%, 43%, 1)";

@@ -67,7 +67,7 @@ Then create (or edit) your main stylesheet, for example `src/index.css`:
 @import "@tsed/tailwind-formio/styles/index.css";
 ```
 
-`theme.css` declares the theme tokens (colors, fonts, sizes), registers the Form.io templates as a source and adds the `dark` class variant.
+`theme.css` declares the Form.io design tokens (`--formio-*` CSS variables), registers the Form.io templates as a source and adds the `dark` class variant. It does not change the tokens of your own theme.
 Import `styles/index.css` from this stylesheet: its rules use `@apply` and need the theme loaded before them.
 
 Optionally, you can import fonts and icons:
@@ -85,20 +85,21 @@ Optionally, you can import fonts and icons:
 
 ### Customize the theme
 
-Override any token in your own `@theme` block, after the theme import:
+Override the `--formio-*` tokens on `:root`, after the theme import, for example to map them to your design system:
 
 ```css
 @import "tailwindcss";
 @import "@tsed/tailwind-formio/theme.css";
 
-@theme {
-  --color-primary: hsla(260, 80%, 45%, 1);
-  --color-primary-600: hsla(260, 80%, 45%, 1);
-  --font-sans: "Inter", sans-serif;
+:root {
+  --formio-color-primary: hsla(260, 80%, 45%, 1);
+  --formio-color-primary-600: hsla(260, 80%, 45%, 1);
+  --formio-font-family: var(--font-sans);
 }
 ```
 
-The full list of tokens is in [`theme.css`](https://github.com/tsedio/tsed-formio/blob/master/packages/tailwind-formio/theme.css).
+The full list of tokens is in [`theme.css`](https://github.com/tsedio/tsed-formio/blob/master/packages/tailwind-formio/theme.css) and in the [Tailwind CSS v4 migration guide](https://github.com/tsedio/tsed-formio/blob/master/docs/migrations/tailwind-v4.md#design-tokens).
+Import `@tsed/tailwind-formio/legacy-theme.css` after `theme.css` to keep the global palette and fonts the previous versions set.
 
 Now, we can configure formio to use the tailwind template in our React application.
 So edit the `index.js` (or `index.ts`):

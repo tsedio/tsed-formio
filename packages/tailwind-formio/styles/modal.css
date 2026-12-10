@@ -6,7 +6,7 @@
  */
 .formio-dialog.formio-dialog-theme-default .formio-dialog-close.btn,
 .formio-dialog.formio-dialog-theme-default.component-settings .formio-dialog-close.btn {
-  @apply text-xs text-gray-500 bg-transparent;
+  @apply text-xs text-formio-gray-500 bg-transparent;
   padding-inline: calc(var(--formio-spacing) * 4);
   margin-top: calc(var(--formio-spacing) * 2);
   margin-right: calc(var(--formio-spacing) * 2);
@@ -15,12 +15,12 @@
 /* Plain :hover / :focus: the hover: and focus: variants would nest the states under the list, in :is(). */
 .formio-dialog.formio-dialog-theme-default .formio-dialog-close.btn:hover,
 .formio-dialog.formio-dialog-theme-default.component-settings .formio-dialog-close.btn:hover {
-  @apply bg-red-600 text-white;
+  @apply bg-formio-danger-600 text-white;
 }
 
 .formio-dialog.formio-dialog-theme-default .formio-dialog-close.btn:focus,
 .formio-dialog.formio-dialog-theme-default.component-settings .formio-dialog-close.btn:focus {
-  @apply bg-red-600 text-white shadow-none;
+  @apply bg-formio-danger-600 text-white shadow-none;
 }
 
 .formio-dialog.formio-dialog-theme-default .formio-dialog-close.btn:before,

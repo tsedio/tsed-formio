@@ -9,7 +9,7 @@
       </div>
       {% if (ctx.helplinks) { %}
       <div class="col-span-6 flex justify-end items-center formio-edit-form-help">
-        <a class="reset-link inline-flex items-center text-secondary text-decoration-none hover:text-primary"
+        <a class="reset-link inline-flex items-center text-formio-secondary text-decoration-none hover:text-formio-primary"
            href="{{ctx.t(ctx.helplinks + ctx.componentInfo.documentation)}}" target="_blank">
           <i class="{{ctx.iconClass('new-window')}} formio-icon-label"></i> {{ctx.t('Help')}}
         </a>

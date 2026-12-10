@@ -106,7 +106,7 @@ export function FormViews<Data extends object = JSONRecord>({
         </Tab>
       </TabList>
       <TabsBody>
-        <TabPanel value={0} className='form-views-panel border-l-1 border-b-1 border-r-1 border-gray-300'>
+        <TabPanel value={0} className='form-views-panel border-l-1 border-b-1 border-r-1 border-formio-gray-300'>
           <FormEdit form={form} />
         </TabPanel>
         <TabPanel value={1}>
@@ -136,7 +136,7 @@ export function FormViews<Data extends object = JSONRecord>({
         <TabPanel value={5} className='form-views-panel-top'>
           <FormExport i18n={props.i18n} />
         </TabPanel>
-        <TabPanel value={6} className='form-views-panel border-l-1 border-b-1 border-r-1 border-gray-300'>
+        <TabPanel value={6} className='form-views-panel border-l-1 border-b-1 border-r-1 border-formio-gray-300'>
           <FormSettings form={form as FormType} options={{}} />
         </TabPanel>
       </TabsBody>
