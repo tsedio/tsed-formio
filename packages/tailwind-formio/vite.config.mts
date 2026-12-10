@@ -1,12 +1,12 @@
-import {fileURLToPath} from "node:url";
+import { fileURLToPath } from "node:url";
 // @ts-ignore
 import compile from "lodash/template";
-import {globbySync} from "globby";
-import {extname, relative} from "path";
+import { globbySync } from "globby";
+import { extname, relative } from "path";
 import preserveDirectives from "rollup-preserve-directives";
-import {defineConfig} from "vite";
+import { defineConfig } from "vite";
 import dts from "vite-plugin-dts";
-import {resolve} from "node:path";
+import { resolve } from "node:path";
 
 const ejsPlugin = () => {
   const opts = {

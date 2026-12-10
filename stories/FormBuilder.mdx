@@ -1,7 +1,7 @@
-import {Canvas, Meta} from '@storybook/addon-docs/blocks'
-import * as FormBuilderStories from '../packages/react-formio/src/organisms/form/builder/FormBuilder.stories'
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as FormBuilderStories from "../packages/react-formio/src/organisms/form/builder/FormBuilder.stories";
 
-<Meta title="Documentation/Form Builder"/>
+<Meta title='Documentation/Form Builder' />
 
 <style>
   {`
@@ -25,15 +25,15 @@ You must handle the form definition loading and saving yourself or use the [Form
 
 ## Props
 
-| Name      | Type   | Default | Description                                                                                                                                  |
-|-----------|--------|---------|----------------------------------------------------------------------------------------------------------------------------------------------|
-| `form`    | object |         | This is the form definition object. It should at least have a `display` property set to form, wizard or pdf.                                 |
+| Name      | Type   | Default | Description                                                                                                                                |
+| --------- | ------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `form`    | object |         | This is the form definition object. It should at least have a `display` property set to form, wizard or pdf.                               |
 | `options` | object |         | The form builder options. See [here](https://help.form.io/developers/form-development/form-builder#form-builder-options) for more details. |
 
 ## Event Props
 
 | Name                | Parameters          | Description                                                      |
-|---------------------|---------------------|------------------------------------------------------------------|
+| ------------------- | ------------------- | ---------------------------------------------------------------- |
 | `onChange`          | `schema`: object    | Triggered any time the form definition changes                   |
 | `onEditComponent`   | `component`: object | Triggered when the component settings dialog is opened           |
 | `onSaveComponent`   | `component`: object | Triggered when the component settings dialog is saved and closed |
@@ -47,7 +47,6 @@ You must handle the form definition loading and saving yourself or use the [Form
 import React from "react";
 import ReactDOM from "react-dom";
 import { FormBuilder } from "@tsed/react-formio";
-
 
 ReactDOM.render(
   <FormBuilder components={[]} display={"form"} onChange={(schema) => console.log(schema)} />,

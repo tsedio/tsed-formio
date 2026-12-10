@@ -4,7 +4,6 @@
   @apply flex flex-col pl-0 mb-5;
 }
 
-
 /* Interactive list items
 Use anchor or button elements instead of `li`s or `div`s to create interactive
 list items. Includes an extra `.active` modifier class for selected items.
@@ -22,7 +21,6 @@ list items. Includes an extra `.active` modifier class for selected items.
     @apply z-1 text-gray-900 bg-white;
   }
 }
-
 
 /* Individual list items
 Use on `li`s or `div`s within the `.list-group` parent.
@@ -111,7 +109,6 @@ useful within other components (e.g., cards).
     }
   }
 }
-
 
 /* Contextual variants
 //

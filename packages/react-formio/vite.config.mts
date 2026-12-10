@@ -1,10 +1,10 @@
-import {fileURLToPath} from "node:url";
+import { fileURLToPath } from "node:url";
 
 import react from "@vitejs/plugin-react";
-import {globbySync} from "globby";
-import {extname, relative} from "path";
+import { globbySync } from "globby";
+import { extname, relative } from "path";
 import preserveDirectives from "rollup-preserve-directives";
-import {defineConfig} from "vite";
+import { defineConfig } from "vite";
 import dts from "vite-plugin-dts";
 import { resolve } from "node:path";
 

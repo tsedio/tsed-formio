@@ -1,4 +1,3 @@
-
 .tooltip {
   @apply absolute z-50 block m-0 font-normal break-words;
 
@@ -42,7 +41,7 @@
       }
     }
     .tooltip-inner {
-      @apply ml-0
+      @apply ml-0;
     }
   }
   &[x-placement^="bottom"] {
