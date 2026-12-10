@@ -5304,9 +5304,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tsed/monorepo-utils@npm:3.3.4":
-  version: 3.3.4
-  resolution: "@tsed/monorepo-utils@npm:3.3.4"
+"@tsed/monorepo-utils@npm:3.3.5":
+  version: 3.3.5
+  resolution: "@tsed/monorepo-utils@npm:3.3.5"
   dependencies:
     "@samverschueren/stream-to-observable": "npm:>=0.3.1"
     "@typescript-eslint/typescript-estree": "npm:>=6.20.0"
@@ -5334,7 +5334,7 @@ __metadata:
     semantic-release: ">=19"
   bin:
     monorepo: bin/monorepo.js
-  checksum: 10c0/62095a1bcf43bfecc7cc4940e0a60d28c9750ff8204ba8eacee24cb7d1b703240d561e921b9c0e9804e519a8f90d6592de7016432c51699713d2d761def20404
+  checksum: 10c0/e361190de59812c65266c4b8e8eda805b5ed0d32b172eb03a2b81abd0a4a70fae74bbc47933cf9bbfdfb41ac20d672c8abb9a37d790cdb41b2094bafbc8b8412
   languageName: node
   linkType: hard
 
@@ -5417,7 +5417,7 @@ __metadata:
     "@testing-library/jest-dom": "npm:6.5.0"
     "@testing-library/react": "npm:16.1.0"
     "@testing-library/user-event": "npm:14.5.2"
-    "@tsed/monorepo-utils": "npm:3.3.4"
+    "@tsed/monorepo-utils": "npm:3.3.5"
     "@types/ejs": "npm:^3.0.5"
     "@types/jest": "npm:27.0.2"
     "@types/lodash": "npm:4.14.168"
