@@ -154,6 +154,11 @@ textarea.form-control {
   @apply z-0 ml-1;
 }
 
+/* formio >= 5.3 renders the required marker as a span and hides `.col-form-label.field-required::after` */
+.required-star {
+  @apply ml-1 text-red-600;
+}
+
 @layer base {
   .formio-component hr,
   hr {
