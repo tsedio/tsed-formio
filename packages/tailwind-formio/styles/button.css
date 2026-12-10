@@ -1,23 +1,26 @@
 .btn {
-  @apply text-primary bg-transparent border-solid border-1 border-transparent px-5 py-2 transition-colors ease-linear duration-300 rounded font-bold text-center inline-flex justify-center items-center;
+  @apply text-primary bg-transparent border-solid border-1 border-transparent px-5 py-2 transition-colors ease-linear duration-300 rounded-sm font-bold text-center inline-flex justify-center items-center;
   text-decoration: none;
   user-select: none;
 
-  > span.bx, > span.fa {
+  > span.bx,
+  > span.fa {
     @apply mx-2;
   }
 
-  > span.bx:first-child, > span.fa:first-child {
+  > span.bx:first-child,
+  > span.fa:first-child {
     @apply ml-0;
   }
 
-  > span.bx:last-child, > span.fa:last-child {
+  > span.bx:last-child,
+  > span.fa:last-child {
     @apply mr-0;
   }
 
   &:focus,
   &.focus {
-    @apply outline-none shadow-md;
+    @apply outline-hidden shadow-md;
   }
 
   &.disabled,

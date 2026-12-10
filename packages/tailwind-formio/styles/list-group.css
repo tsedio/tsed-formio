@@ -4,7 +4,6 @@
   @apply flex flex-col pl-0 mb-5;
 }
 
-
 /* Interactive list items
 Use anchor or button elements instead of `li`s or `div`s to create interactive
 list items. Includes an extra `.active` modifier class for selected items.
@@ -23,7 +22,6 @@ list items. Includes an extra `.active` modifier class for selected items.
   }
 }
 
-
 /* Individual list items
 Use on `li`s or `div`s within the `.list-group` parent.
 */
@@ -36,11 +34,11 @@ Use on `li`s or `div`s within the `.list-group` parent.
   }
 
   &:first-child {
-    @apply rounded-t;
+    @apply rounded-t-sm;
   }
 
   &:last-child {
-    @apply mb-0 rounded-b;
+    @apply mb-0 rounded-b-sm;
   }
 
   &.disabled,
@@ -92,7 +90,7 @@ useful within other components (e.g., cards).
 
 .list-group-flush {
   .list-group-item {
-    @apply border-l-0 border-r-0 rounded;
+    @apply border-l-0 border-r-0 rounded-sm;
 
     &:last-child {
       @apply -mb-px;
@@ -111,7 +109,6 @@ useful within other components (e.g., cards).
     }
   }
 }
-
 
 /* Contextual variants
 //

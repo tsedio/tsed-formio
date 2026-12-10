@@ -3,7 +3,8 @@
   display: inline-block;
 }
 
-[class^="icon-"], [class*=" icon-"] {
+[class^="icon-"],
+[class*=" icon-"] {
   font-weight: normal;
   font-style: normal;
   font-variant: normal;
@@ -26,8 +27,7 @@
 }
 .icon-circle-question-mark[ref="tooltip"] {
   @apply text-gray-400;
-
 }
-.bx-question-mark[ref="tooltip"]{
+.bx-question-mark[ref="tooltip"] {
   @apply bg-gray-400;
 }

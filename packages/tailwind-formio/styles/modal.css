@@ -1,34 +1,55 @@
-.formio-dialog.formio-dialog-theme-default,
-.formio-dialog.formio-dialog-theme-default.component-settings{
-  .formio-dialog-close.btn {
-    @apply px-4 text-xs text-gray-500 bg-transparent hover:bg-red-600 focus:bg-red-600 hover:text-white focus:text-white focus:shadow-none;
-    @apply mt-2 mr-2;
+/*
+ * Written flat, not nested under a selector list: native CSS nesting wraps the list in :is(),
+ * which gives every branch the specificity of the most specific one, so the default dialog
+ * would get the specificity of the component settings one and beat the overrides of the
+ * applications.
+ */
+.formio-dialog.formio-dialog-theme-default .formio-dialog-close.btn,
+.formio-dialog.formio-dialog-theme-default.component-settings .formio-dialog-close.btn {
+  @apply px-4 text-xs text-gray-500 bg-transparent;
+  @apply mt-2 mr-2;
+}
 
-    &:before {
-      @apply text-md p-0 text-current;
-      line-height: normal;
-    }
-  }
+/* Plain :hover / :focus: the hover: and focus: variants would nest the states under the list, in :is(). */
+.formio-dialog.formio-dialog-theme-default .formio-dialog-close.btn:hover,
+.formio-dialog.formio-dialog-theme-default.component-settings .formio-dialog-close.btn:hover {
+  @apply bg-red-600 text-white;
+}
 
-  .formio-dialog-content {
-    @apply p-0 text-xs;
+.formio-dialog.formio-dialog-theme-default .formio-dialog-close.btn:focus,
+.formio-dialog.formio-dialog-theme-default.component-settings .formio-dialog-close.btn:focus {
+  @apply bg-red-600 text-white shadow-none;
+}
 
-    .component-edit-container {
-      @apply overflow-visible;
-    }
-  }
+.formio-dialog.formio-dialog-theme-default .formio-dialog-close.btn:before,
+.formio-dialog.formio-dialog-theme-default.component-settings .formio-dialog-close.btn:before {
+  @apply text-md p-0 text-current;
+  line-height: normal;
+}
 
-  .formio-dialog-wrapper {
-    @apply flex flex-col w-full h-full;
-  }
+.formio-dialog.formio-dialog-theme-default .formio-dialog-content,
+.formio-dialog.formio-dialog-theme-default.component-settings .formio-dialog-content {
+  @apply p-0 text-xs;
+}
 
-  .formio-dialog-body {
-    @apply overflow-auto;
-  }
+.formio-dialog.formio-dialog-theme-default .formio-dialog-content .component-edit-container,
+.formio-dialog.formio-dialog-theme-default.component-settings .formio-dialog-content .component-edit-container {
+  @apply overflow-visible;
+}
 
-  .formio-dialog-title {
-    @apply text-md px-3 py-3;
-  }
+.formio-dialog.formio-dialog-theme-default .formio-dialog-wrapper,
+.formio-dialog.formio-dialog-theme-default.component-settings .formio-dialog-wrapper {
+  @apply flex flex-col w-full h-full;
+}
+
+.formio-dialog.formio-dialog-theme-default .formio-dialog-body,
+.formio-dialog.formio-dialog-theme-default.component-settings .formio-dialog-body {
+  @apply overflow-auto;
+}
+
+.formio-dialog.formio-dialog-theme-default .formio-dialog-title,
+.formio-dialog.formio-dialog-theme-default.component-settings .formio-dialog-title {
+  @apply text-md px-3 py-3;
 }
 
 .formio-dialog.formio-dialog-theme-default.component-settings {

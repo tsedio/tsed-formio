@@ -115,17 +115,12 @@ Create the PR on the master branch. A valid PR must follows these points:
 
 The review is always takes priority over other tasks. We can validate the PR very quickly if everything is clear and it's aligned with the evolution/vision of the framework.
 
-[comment]: <> (### Write documentation)
-
-[comment]: <> (Ts.ED use vuepress to convert markdown to web application. In addition, all documentation in your code will be used to generate)
-
-[comment]: <> (the API documentation. To run the website on your local, run this command:)
-
-[comment]: <> (```sh)
-
-[comment]: <> (yarn vuepress:serve)
-
-[comment]: <> (```)
+[comment]: <> "### Write documentation"
+[comment]: <> "Ts.ED use vuepress to convert markdown to web application. In addition, all documentation in your code will be used to generate"
+[comment]: <> "the API documentation. To run the website on your local, run this command:"
+[comment]: <> "```sh"
+[comment]: <> "yarn vuepress:serve"
+[comment]: <> "```"
 
 ### Guidelines
 

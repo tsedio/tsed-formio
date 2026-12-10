@@ -65,6 +65,13 @@ describe("Form - parent re-renders", () => {
     vi.useRealTimers();
   });
 
+  afterAll(async () => {
+    // formio announces changes to screen readers through a 500ms setTimeout that then calls
+    // requestAnimationFrame. Let it fire before jsdom is torn down, otherwise Vitest reports
+    // "requestAnimationFrame is not defined" as an unhandled error and fails the run.
+    await new Promise((resolve) => setTimeout(resolve, 600));
+  });
+
   it("case A (stable references): keeps user input and creates the form once", async () => {
     const onFormReady = vi.fn();
     const onChange = vi.fn();

@@ -1,5 +1,5 @@
 .alert {
-  @apply relative py-3 px-4 mb-4 border-1 border-solid border rounded-sm;
+  @apply relative py-3 px-4 mb-4 border-1 border-solid border rounded-xs;
 
   > *:first-child {
     @apply mt-0;
@@ -20,7 +20,6 @@
       @apply list-disc;
     }
   }
-
 }
 
 .alert-heading {
@@ -71,4 +70,3 @@
 .alert-dark {
   @apply text-gray-900 bg-gray-100 border-gray-200;
 }
-
