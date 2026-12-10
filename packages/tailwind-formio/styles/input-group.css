@@ -11,12 +11,22 @@
 .input-group > .custom-file {
   /* `.form-control` is `w-full`: share the row with the prepend/append addons instead of wrapping below them. */
   @apply relative flex-auto w-[1%] min-w-0 mb-0 mt-0 shadow-none;
+}
 
-  + .form-control,
-  + .custom-select,
-  + .custom-file {
-    @apply -m-px;
-  }
+/* Written flat: nested under the selector list above, the rule would get the specificity of its most specific branch (:is()). */
+.input-group > .form-control:not([type="hidden"]) + .form-control,
+.input-group > .form-control:not([type="hidden"]) + .custom-select,
+.input-group > .form-control:not([type="hidden"]) + .custom-file,
+.input-group > .form-control-plaintext + .form-control,
+.input-group > .form-control-plaintext + .custom-select,
+.input-group > .form-control-plaintext + .custom-file,
+.input-group > .custom-select + .form-control,
+.input-group > .custom-select + .custom-select,
+.input-group > .custom-select + .custom-file,
+.input-group > .custom-file + .form-control,
+.input-group > .custom-file + .custom-select,
+.input-group > .custom-file + .custom-file {
+  @apply -m-px;
 }
 
 .input-group > .form-control:focus,
