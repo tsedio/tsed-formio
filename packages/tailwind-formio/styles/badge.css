@@ -38,7 +38,7 @@ a .badge {
 Make them extra rounded with a modifier to replace v3's badges.
  */
 .badge.bg-primary {
-  @apply text-white border-formio-primary;
+  @apply text-white bg-formio-primary border-formio-primary;
 }
 
 a .badge.bg-primary:hover,
@@ -52,7 +52,7 @@ a .badge.bg-primary:focus,
 }
 
 .badge.bg-secondary {
-  @apply text-white border-formio-secondary;
+  @apply text-white bg-formio-secondary border-formio-secondary;
 }
 
 a .badge.bg-secondary:hover,

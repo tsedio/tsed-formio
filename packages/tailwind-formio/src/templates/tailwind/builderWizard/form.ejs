@@ -6,11 +6,11 @@
     <ol class="breadcrumb bg-formio-gray-200">
       {% ctx.pages.forEach(function(page, pageIndex) { %}
       <li class="text-formio-gray-500">
-        <span title="{{page.title}}" class="builder-wizard-page badge {% if (pageIndex === ctx.self.page) { %}bg-formio-primary{% } else { %}bg-light{% } %} wizard-page-label" ref="gotoPage">{{page.title}}</span>
+        <span title="{{page.title}}" class="builder-wizard-page badge {% if (pageIndex === ctx.self.page) { %}bg-primary{% } else { %}bg-light{% } %} wizard-page-label" ref="gotoPage">{{page.title}}</span>
       </li>
       {% }) %}
       <li class="text-formio-gray-500 builder-wizard-pages">
-        <span title="{{ctx.t('Create Page')}}" class="builder-wizard-page badge bg-formio-secondary wizard-page-label" ref="addPage">
+        <span title="{{ctx.t('Create Page')}}" class="builder-wizard-page badge bg-secondary wizard-page-label" ref="addPage">
           <i class="{{ctx.iconClass('plus')}} formio-icon-label"></i> {{ctx.t('Page')}}
         </span>
       </li>

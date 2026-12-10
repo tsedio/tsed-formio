@@ -34,7 +34,7 @@ export function FormsCell(
           {(form.tags || []).map((tag, index) => (
             <button
               key={index}
-              className='badge badge-hover bg-formio-secondary flex forms-cell-badge'
+              className='badge badge-hover bg-secondary flex forms-cell-badge'
               onClick={stopPropagationWrapper(() => {
                 // props.setFilter("tags", tag);
                 // props.gotoPage(0);
