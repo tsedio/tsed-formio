@@ -147,7 +147,7 @@ export const TypeNumber: Story = {
   render(args: any) {
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const props = useValue(args);
-    return <InputText after={<i className={iconClass(undefined, "dollar")} />} {...props} />;
+    return <InputText after={<i className={iconClass(undefined, "usd")} />} {...props} />;
   },
   args: {
     label: "Label",
@@ -166,7 +166,7 @@ export const Sizing: Story = {
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const props = useValue(args);
 
-    return <InputText after={<i className={iconClass(undefined, "dollar")} />} {...props} />;
+    return <InputText after={<i className={iconClass(undefined, "usd")} />} {...props} />;
   },
   args: {
     label: "Label",

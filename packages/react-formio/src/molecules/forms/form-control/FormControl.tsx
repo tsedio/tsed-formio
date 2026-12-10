@@ -55,6 +55,11 @@ export function FormControl<Value = unknown>({
       {label && (
         <label htmlFor={id} data-testid='form-control-label' className={`col-form-label ${required ? " field-required" : ""}`}>
           {label}
+          {required && (
+            <span className='required-star' aria-hidden='true'>
+              *
+            </span>
+          )}
         </label>
       )}
       <div className={"input-group"}>

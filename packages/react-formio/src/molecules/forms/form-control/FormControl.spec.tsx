@@ -1,5 +1,5 @@
 import { Formio } from "@formio/js";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 
 import { iconClass } from "../../../utils/iconClass";
 import { FormControl } from "./FormControl";
@@ -34,6 +34,7 @@ describe("form-control", () => {
     expect(formGroup).toBeInTheDocument();
     expect(formControlLabel).toBeInTheDocument();
     expect(formControlLabel).toHaveClass("col-form-label field-required");
+    expect(within(formControlLabel).getByText("*")).toHaveClass("required-star");
   });
 
   it("should display prefix", () => {
