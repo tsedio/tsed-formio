@@ -13,7 +13,7 @@ export function RangeFilter<Data = any>({ header, options }: FilterProps<Data, F
 
   return (
     <div>
-      <div className='flex space-x-2'>
+      <div className='flex range-filter'>
         <div className='w-1/2'>
           <InputText
             name={`${column.id}-min`}
@@ -37,7 +37,7 @@ export function RangeFilter<Data = any>({ header, options }: FilterProps<Data, F
           />
         </div>
       </div>
-      <div className='h-1' />
+      <div className='range-filter-separator' />
     </div>
   );
 }

@@ -1,24 +1,24 @@
 <div class="flex flex-col w-full h-full">
   <div>
-    <div class="grid grid-cols-12 gap-4">
+    <div class="grid grid-cols-12 formio-grid">
       <div class="col-span-6">
-        <div class="text-md px-3 py-3">
+        <div class="text-md formio-edit-form-title">
           {{ctx.t(ctx.componentInfo.title, { _userInput: true })}}
           {{ctx.t('Component')}}
         </div>
       </div>
       {% if (ctx.helplinks) { %}
-      <div class="col-span-6 flex justify-end items-center pr-15">
+      <div class="col-span-6 flex justify-end items-center formio-edit-form-help">
         <a class="reset-link inline-flex items-center text-secondary text-decoration-none hover:text-primary"
            href="{{ctx.t(ctx.helplinks + ctx.componentInfo.documentation)}}" target="_blank">
-          <i class="{{ctx.iconClass('new-window')}} mr-1"></i> {{ctx.t('Help')}}
+          <i class="{{ctx.iconClass('new-window')}} formio-icon-label"></i> {{ctx.t('Help')}}
         </a>
       </div>
       {% } %}
     </div>
   </div>
-  <div class="overflow-auto flex-1 p-3 pt-0" style="max-height: calc(90vh - 95px)">
-    <div class="grid grid-cols-12 gap-4">
+  <div class="overflow-auto flex-1 formio-edit-form-body" style="max-height: calc(90vh - 95px)">
+    <div class="grid grid-cols-12 formio-grid">
       <div class="{% if (ctx.preview) { %}col-span-12 sm:col-span-6{% } else { %}col-span-12{% } %}">
         <div ref="editForm">
           {{ctx.editForm}}
@@ -45,17 +45,17 @@
       {% } %}
     </div>
   </div>
-  <div class="bg-white p-2 flex justify-center">
-    <button class="btn btn-primary mx-2" ref="saveButton">
-      <i class="{{ctx.iconClass('save')}} mr-2"></i>
+  <div class="bg-white formio-actions flex justify-center">
+    <button class="btn btn-primary formio-action" ref="saveButton">
+      <i class="{{ctx.iconClass('save')}} formio-action-icon"></i>
       {{ctx.t('Save')}}
     </button>
-    <button class="btn btn-dark mx-2" ref="cancelButton">
-      <i class="{{ctx.iconClass('x')}} mr-2"></i>
+    <button class="btn btn-dark formio-action" ref="cancelButton">
+      <i class="{{ctx.iconClass('x')}} formio-action-icon"></i>
       {{ctx.t('Cancel')}}
     </button>
-    <button class="btn btn-danger mx-2" ref="removeButton">
-      <i class="{{ctx.iconClass('remove')}} mr-2"></i>
+    <button class="btn btn-danger formio-action" ref="removeButton">
+      <i class="{{ctx.iconClass('remove')}} formio-action-icon"></i>
       {{ctx.t('Remove')}}
     </button>
   </div>

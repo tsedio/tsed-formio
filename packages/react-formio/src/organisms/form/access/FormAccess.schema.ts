@@ -30,7 +30,7 @@ export function getRoleComponent({ label, key, description, choices, data }: any
 }
 
 function toDescription(description: string, hr = true): string {
-  return '<span class="text-sm">' + description + "</span> " + (hr ? '<hr class="mt-6 mb-5 border-gray-200 mx-20"/>' : "");
+  return '<span class="text-sm">' + description + "</span> " + (hr ? '<hr class="form-access-separator border-gray-200"/>' : "");
 }
 
 export function getSubmissionPermissionForm({ choices }: any): FormType {

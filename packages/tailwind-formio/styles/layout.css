@@ -1,0 +1,162 @@
+/*
+ * Spacing of the elements rendered by the Form.io templates and the react-formio components.
+ * They use `--formio-spacing` instead of the Tailwind spacing utilities,
+ * so the layout does not depend on the `--spacing` of the consumer's theme.
+ * Declared in the utilities layer, where the utilities they replace were.
+ */
+@layer utilities {
+  .formio-grid {
+    gap: calc(var(--formio-spacing) * 4);
+  }
+  .formio-well {
+    padding: calc(var(--formio-spacing) * 5);
+  }
+  .formio-builder-title {
+    padding: calc(var(--formio-spacing) * 2);
+  }
+  .formio-panel-card {
+    margin-bottom: calc(var(--formio-spacing) * 2);
+  }
+  .formio-icon-label {
+    margin-right: var(--formio-spacing);
+  }
+  .formio-edit-form-title {
+    padding-inline: calc(var(--formio-spacing) * 3);
+    padding-block: calc(var(--formio-spacing) * 3);
+  }
+  .formio-edit-form-help {
+    padding-right: calc(var(--formio-spacing) * 15);
+  }
+  .formio-edit-form-body {
+    padding: calc(var(--formio-spacing) * 3);
+    padding-top: 0px;
+  }
+  .formio-actions {
+    padding: calc(var(--formio-spacing) * 2);
+  }
+  .formio-action {
+    margin-inline: calc(var(--formio-spacing) * 2);
+  }
+  .formio-action-icon {
+    margin-right: calc(var(--formio-spacing) * 2);
+  }
+  .formio-sidebar-group-body {
+    padding: calc(var(--formio-spacing) * 2);
+  }
+  .builder-wizard-page {
+    margin-right: calc(var(--formio-spacing) * 2);
+  }
+  .builder-wizard-pages {
+    padding-left: calc(var(--formio-spacing) * 2);
+  }
+  .form-export {
+    gap: calc(var(--formio-spacing) * 3);
+  }
+  .form-export-description {
+    margin-bottom: calc(var(--formio-spacing) * 5);
+  }
+  .form-export-button {
+    margin-right: calc(var(--formio-spacing) * 4);
+  }
+  .btn-content {
+    gap: var(--formio-spacing);
+  }
+  :where(.range-filter > :not(:last-child)) {
+    margin-inline-start: 0;
+    margin-inline-end: calc(var(--formio-spacing) * 2);
+  }
+  .range-filter-separator {
+    height: var(--formio-spacing);
+  }
+  .loader-overlay {
+    padding: calc(var(--formio-spacing) * 5);
+  }
+  .forms-cell {
+    padding: var(--formio-spacing);
+  }
+  .forms-cell-tags {
+    margin-top: calc(var(--formio-spacing) * 5);
+  }
+  :where(.forms-cell-title > :not(:last-child)) {
+    margin-inline-start: 0;
+    margin-inline-end: calc(var(--formio-spacing) * 2);
+  }
+  :where(.forms-cell-tags > :not(:last-child)) {
+    margin-inline-start: 0;
+    margin-inline-end: var(--formio-spacing);
+  }
+  :where(.forms-cell-badge > :not(:last-child)) {
+    margin-inline-start: 0;
+    margin-inline-end: var(--formio-spacing);
+  }
+  .form-access-submit {
+    margin-top: calc(var(--formio-spacing) * 5);
+  }
+  .form-access-alert {
+    margin-top: calc(var(--formio-spacing) * 5);
+  }
+  .form-access-separator {
+    margin-inline: calc(var(--formio-spacing) * 20);
+    margin-top: calc(var(--formio-spacing) * 6);
+    margin-bottom: calc(var(--formio-spacing) * 5);
+  }
+  .form-access-row {
+    margin-bottom: calc(var(--formio-spacing) * 5);
+  }
+  .form-access-help {
+    padding-left: calc(var(--formio-spacing) * 4);
+  }
+  .form-access-list {
+    margin-top: calc(var(--formio-spacing) * 5);
+    padding-left: calc(var(--formio-spacing) * 7);
+  }
+  .form-access-list-item {
+    padding-bottom: calc(var(--formio-spacing) * 2);
+  }
+  .remove-modal-body {
+    padding-inline: calc(var(--formio-spacing) * 4);
+    padding-top: calc(var(--formio-spacing) * 3);
+    padding-bottom: calc(var(--formio-spacing) * 5);
+  }
+  .remove-modal-message {
+    padding-bottom: var(--formio-spacing);
+  }
+  .operation-button-label {
+    margin-left: var(--formio-spacing);
+  }
+  .form-settings-submit {
+    margin-top: calc(var(--formio-spacing) * 5);
+  }
+  .form-views-panel {
+    padding: calc(var(--formio-spacing) * 3);
+  }
+  .form-views-panel-top {
+    padding-top: calc(var(--formio-spacing) * 3);
+  }
+  .pagination-group {
+    margin-bottom: calc(var(--formio-spacing) * -3);
+  }
+  .pagination-group-item {
+    margin-right: calc(var(--formio-spacing) * 3);
+    margin-bottom: calc(var(--formio-spacing) * 3);
+  }
+  .pagination-total {
+    margin-bottom: calc(var(--formio-spacing) * 3);
+  }
+  .pagination-page-size-label {
+    margin-left: calc(var(--formio-spacing) * 3);
+  }
+  .pagination-total-count {
+    margin-inline: var(--formio-spacing);
+  }
+  .form-preview {
+    padding: calc(var(--formio-spacing) * 10);
+  }
+  .form-parameters-link-icon {
+    margin-right: var(--formio-spacing);
+    margin-left: var(--formio-spacing);
+  }
+  .actions-table-add {
+    padding-left: calc(var(--formio-spacing) * 3);
+  }
+}

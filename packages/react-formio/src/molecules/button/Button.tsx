@@ -53,7 +53,7 @@ export const Button = forwardRef(({ tag: Tag = "button", variant, className, chi
       {...(props as any)}
       ref={ref as any}
       className={cx(
-        "btn flex gap-1",
+        "btn flex btn-content",
         {
           disabled: props.disabled
         },

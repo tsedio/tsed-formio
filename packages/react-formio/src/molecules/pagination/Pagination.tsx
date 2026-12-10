@@ -54,8 +54,8 @@ export function Pagination(props: PaginationProps) {
   const PaginationButton = getComponent<typeof DefaultPaginationButton>("PaginationButton");
 
   return (
-    <nav aria-label='Page navigation' className={clsx("pagination-group -mb-3", className)}>
-      <ul className='pagination mb-3 mr-3'>
+    <nav aria-label='Page navigation' className={clsx("pagination-group", className)}>
+      <ul className='pagination pagination-group-item'>
         <li className={clsx("page-item", !canPreviousPage && "disabled")}>
           <PaginationButton disabled={!canPreviousPage} onClick={() => onClickPreviousPage()}>
             {t("Previous")}
@@ -88,7 +88,7 @@ export function Pagination(props: PaginationProps) {
         </li>
       </ul>
 
-      <div className='mb-3 mr-3 flex items-center'>
+      <div className='pagination-group-item flex items-center'>
         <Select<number>
           name={"page"}
           aria-label={t("items per page")}
@@ -100,10 +100,10 @@ export function Pagination(props: PaginationProps) {
             onPageSizeChange(+value);
           }}
         />
-        <span className={"ml-3"}>{t("items per page")}</span>
+        <span className={"pagination-page-size-label"}>{t("items per page")}</span>
       </div>
       {pageOptions && (
-        <div className={"mb-3 mr-3 flex items-center"}>
+        <div className={"pagination-group-item flex items-center"}>
           <span>{t("Page")}&nbsp;</span>
           <strong>
             {pageIndex + 1} of {pageOptions.length}
@@ -111,8 +111,8 @@ export function Pagination(props: PaginationProps) {
         </div>
       )}
       {rowCount !== undefined && (
-        <div className={"mb-3 flex items-center"} data-testid='pagination-total-items'>
-          {t("Total")}: <strong className='mx-1'>{new Intl.NumberFormat(undefined).format(rowCount)}</strong> {t("items")}
+        <div className={"pagination-total flex items-center"} data-testid='pagination-total-items'>
+          {t("Total")}: <strong className='pagination-total-count'>{new Intl.NumberFormat(undefined).format(rowCount)}</strong> {t("items")}
         </div>
       )}
     </nav>

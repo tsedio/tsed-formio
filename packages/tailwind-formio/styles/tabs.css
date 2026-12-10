@@ -3,28 +3,35 @@
 }
 
 .tw-tabs__header-wrapper {
-  @apply relative flex items-center pt-1 gap-1;
+  @apply relative flex items-center;
+  gap: var(--formio-spacing);
+  padding-top: var(--formio-spacing);
 }
 
 .tw-tabs__header-wrapper > [role="tablist"] {
-  @apply relative flex items-center gap-1;
+  @apply relative flex items-center;
+  gap: var(--formio-spacing);
 }
 
 .tw-tabs__header .btn {
-  @apply px-3;
+  padding-inline: calc(var(--formio-spacing) * 3);
 }
 
 .tw-tabs__header-border {
   @apply border-b-1 border-gray-300 absolute bottom-0 left-0 right-0 z-1;
 }
 .tw-tabs__button {
-  @apply flex items-center border-1 border-b-0 border-gray-300 relative outline-hidden focus:outline-hidden bg-gray-100 text-gray-700 hover:text-secondary focus:text-secondary px-4 py-2;
+  @apply flex items-center border-1 border-b-0 border-gray-300 relative outline-hidden focus:outline-hidden bg-gray-100 text-gray-700 hover:text-secondary focus:text-secondary;
+  padding-inline: calc(var(--formio-spacing) * 4);
+  padding-block: calc(var(--formio-spacing) * 2);
 }
 .tw-tabs__button-label {
   @apply text-sm whitespace-nowrap;
 }
 .tw-tabs__button-icon {
-  @apply mr-2 -ml-1 -mt-px;
+  @apply -mt-px;
+  margin-right: calc(var(--formio-spacing) * 2);
+  margin-left: calc(var(--formio-spacing) * -1);
 }
 .tw-tabs__button-border {
   @apply border-transparent z-1 absolute top-0 right-0 left-0 border-t-2;

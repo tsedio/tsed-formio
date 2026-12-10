@@ -321,10 +321,6 @@
 
   --color-gray-darker: #504747;
 
-  /* Spacing values that differ from the default `n * 0.25rem` scale */
-  --spacing-30: 8.5rem;
-  --spacing-32: 9rem;
-
   --text-micro: 0.5rem;
   --text-xxs: 0.625rem;
   --text-md: 1.125rem;
@@ -363,6 +359,18 @@
   --max-width-site-medium: 43.75rem;
   --max-width-site-large: 56.25rem;
   --max-width-site: 73.75rem;
+}
+
+/*
+ * Spacing unit of the Form.io styles, templates and react-formio components.
+ * It replaces `--spacing` so a consumer theme with another spacing scale does not change the forms.
+ * Declared outside `@theme` so it is not exposed as a Tailwind utility scale.
+ */
+@layer theme {
+  :root,
+  :host {
+    --formio-spacing: 0.25rem;
+  }
 }
 
 /* Tailwind v4 maps `flex-2` to `flex: 2`, the theme expects the v3 values */
