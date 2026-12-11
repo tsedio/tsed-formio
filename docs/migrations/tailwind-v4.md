@@ -122,6 +122,18 @@ Check the tool's changes on props and variables: it rewrites any string that loo
 Override the base rules in your own `@layer base`, or a color in your own `@theme` block (for example
 `--color-red-600: oklch(57.7% 0.245 27.325);`), if you prefer the Tailwind v4 defaults.
 
+## Spacing scale
+
+The styles, the Form.io templates and the react-formio components do not depend on the spacing scale of your theme.
+They use their own unit, `--formio-spacing` (`0.25rem`), instead of `--spacing`. A design system that ships another
+scale (for example `--spacing: calc(1rem / 16)`) does not change the forms, the tables or the modals.
+
+- Override `--formio-spacing` on `:root` to make the forms denser or looser.
+- `--spacing-30` and `--spacing-32` are no longer part of the theme: `p-30`, `w-32`… follow your spacing scale.
+- The elements rendered by the templates and the components carry named classes (`formio-grid`, `formio-actions`,
+  `pagination-group-item`…) instead of spacing utilities. They are declared in `@layer components` in
+  `styles/layout.css`, so a utility passed through `className` (`gap-3`, `p-0`…) still overrides them.
+
 ## Visual differences to check
 
 - Font size utilities (`text-base`, `text-sm`…) now set a unitless line height. With `text-base` on `body`, smaller texts

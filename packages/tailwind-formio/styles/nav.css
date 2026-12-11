@@ -3,11 +3,14 @@
 }
 
 .card-tabs .card-header-tabs .nav {
-  @apply relative flex flex-wrap items-center px-1 pt-1 -mb-px;
+  @apply relative flex flex-wrap items-center -mb-px;
+  padding-inline: var(--formio-spacing);
+  padding-top: var(--formio-spacing);
 }
 
 .card-tabs .card-header-tabs .nav-item {
-  @apply relative mr-1;
+  @apply relative;
+  margin-right: var(--formio-spacing);
 }
 
 .card-tabs .card-header-tabs .nav-item:last-child {
@@ -26,12 +29,13 @@
   @apply relative inline-flex flex-col items-stretch overflow-hidden text-xs transition-colors;
   @apply bg-transparent border-transparent text-gray-darker;
   @apply cursor-pointer border-1 border-solid rounded-none border-b-0 relative;
-  @apply px-3 py-2;
+  padding-inline: calc(var(--formio-spacing) * 3);
+  padding-block: calc(var(--formio-spacing) * 2);
 }
 
 .card-tabs .card-header-tabs .nav-border {
   @apply z-1 absolute top-0 right-0 left-0 border-t-2 border-transparent;
 }
 .card-tabs .card-body {
-  @apply p-3;
+  padding: calc(var(--formio-spacing) * 3);
 }

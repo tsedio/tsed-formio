@@ -1,5 +1,8 @@
 .alert {
-  @apply relative py-3 px-4 mb-4 border-1 border-solid border rounded-xs;
+  @apply relative border-1 border-solid border rounded-xs;
+  margin-bottom: calc(var(--formio-spacing) * 4);
+  padding-inline: calc(var(--formio-spacing) * 4);
+  padding-block: calc(var(--formio-spacing) * 3);
 
   > *:first-child {
     @apply mt-0;
@@ -14,7 +17,9 @@
   }
 
   ul {
-    @apply ml-5 pt-3 pb-2;
+    margin-left: calc(var(--formio-spacing) * 5);
+    padding-top: calc(var(--formio-spacing) * 3);
+    padding-bottom: calc(var(--formio-spacing) * 2);
 
     li {
       @apply list-disc;
@@ -31,10 +36,12 @@
 }
 
 .alert-dismissible {
-  @apply pr-10;
+  padding-right: calc(var(--formio-spacing) * 10);
 
   .close {
-    @apply absolute top-0 right-0 py-3 px-5;
+    @apply absolute top-0 right-0;
+    padding-inline: calc(var(--formio-spacing) * 5);
+    padding-block: calc(var(--formio-spacing) * 3);
     color: inherit;
   }
 }

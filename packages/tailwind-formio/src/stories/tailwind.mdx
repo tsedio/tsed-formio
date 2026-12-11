@@ -33,6 +33,18 @@ Override any of them in your own `@theme` block:
 The default Tailwind palette (`gray`, `blue`, `red`, `green`…) is also available. `theme.css` keeps its Tailwind CSS v3
 hex values, so the templates render as they did with Tailwind CSS v3.
 
+## Spacing
+
+The styles, the Form.io templates and the react-formio components do not use the Tailwind spacing scale (`--spacing`).
+They use `--formio-spacing` (`0.25rem`), declared on `:root`. Your theme can change `--spacing` without changing
+the forms. To make the forms denser or looser, override the Form.io unit instead:
+
+```css
+:root {
+  --formio-spacing: 0.2rem;
+}
+```
+
 ## Other tokens
 
 | Variable                                                          | Value                                  | Example class             |
@@ -41,7 +53,6 @@ hex values, so the templates render as they did with Tailwind CSS v3.
 | `--font-source`                                                   | `source-code-pro, Menlo, …, monospace` | `font-source`             |
 | `--text-micro` / `--text-xxs` / `--text-md`                       | `0.5rem` / `0.625rem` / `1.125rem`     | `text-xxs`                |
 | `--font-weight-hairline`                                          | `100`                                  | `font-hairline`           |
-| `--spacing-30` / `--spacing-32`                                   | `8.5rem` / `9rem`                      | `p-30`, `w-32`            |
 | `--height-8` / `--height-32`                                      | `1.8rem` / `8rem`                      | `h-8`, `h-32`             |
 | `--radius-half` / `--radius-full`                                 | `50%` / `100%`                         | `rounded-full`            |
 | `--min-width-site`, `--min-width-input-*`, `--min-width-button-*` | see `theme.css`                        | `min-w-input-small`       |

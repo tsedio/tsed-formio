@@ -1,11 +1,14 @@
 .btn {
-  @apply text-primary bg-transparent border-solid border-1 border-transparent px-5 py-2 transition-colors ease-linear duration-300 rounded-sm font-bold text-center inline-flex justify-center items-center;
+  @apply text-primary bg-transparent border-solid border-1 border-transparent transition-colors ease-linear duration-300 rounded-sm font-bold text-center inline-flex justify-center items-center;
+  padding-inline: calc(var(--formio-spacing) * 5);
+  /* 38px tall, like `input.form-control` and `select.form-control` */
+  padding-block: calc(var(--formio-spacing) * 1.5);
   text-decoration: none;
   user-select: none;
 
   > span.bx,
   > span.fa {
-    @apply mx-2;
+    margin-inline: calc(var(--formio-spacing) * 2);
   }
 
   > span.bx:first-child,
@@ -42,11 +45,14 @@
   }
 
   &.btn-sm {
-    @apply px-3 py-1 text-sm;
+    @apply text-sm;
+    padding-inline: calc(var(--formio-spacing) * 3);
+    padding-block: var(--formio-spacing);
   }
 
   &.btn-xs {
-    @apply px-2 py-0 text-xs;
+    @apply py-0 text-xs;
+    padding-inline: calc(var(--formio-spacing) * 2);
     padding-top: 2px;
     padding-bottom: 2px;
   }
@@ -193,7 +199,7 @@ fieldset:disabled a.btn {
   @apply w-full flex justify-start;
 
   + .btn-block {
-    @apply mt-1;
+    margin-top: var(--formio-spacing);
   }
 }
 
@@ -231,7 +237,8 @@ input[type="button"] {
   @apply flex align-middle justify-end;
 
   .btn {
-    @apply flex items-center mx-1;
+    @apply flex items-center;
+    margin-inline: var(--formio-spacing);
 
     &:first-child {
       @apply ml-0;

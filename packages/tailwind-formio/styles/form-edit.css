@@ -4,21 +4,23 @@
 }
 
 .form-edit-container > :not([hidden]) ~ :not([hidden]) {
-  margin-top: calc(var(--spacing) * 5);
+  margin-top: calc(var(--formio-spacing) * 5);
 }
 
 .form-edit {
-  @apply flex pb-5;
+  @apply flex;
+  padding-bottom: calc(var(--formio-spacing) * 5);
   @apply border-b-1 border-solid border-gray-200;
 }
 
 .form-edit > :not([hidden]) ~ :not([hidden]) {
-  margin-top: calc(var(--spacing) * 5);
-  margin-left: calc(var(--spacing) * 5);
+  margin-top: calc(var(--formio-spacing) * 5);
+  margin-left: calc(var(--formio-spacing) * 5);
 }
 
 .form-edit__settings {
-  @apply flex-1 grid grid-cols-3 gap-5;
+  @apply flex-1 grid grid-cols-3;
+  gap: calc(var(--formio-spacing) * 5);
 }
 
 .form-edit__settings > div > .form-group {
@@ -26,7 +28,8 @@
 }
 
 .form-edit__settings > div > .form-group .form-text {
-  @apply p-0 h-0 -mb-1;
+  @apply p-0 h-0;
+  margin-bottom: calc(var(--formio-spacing) * -1);
 }
 
 .form-edit__actions {
@@ -42,7 +45,7 @@
 }
 
 .form-edit__actions > div > :not([hidden]) ~ :not([hidden]) {
-  margin-top: calc(var(--spacing) * 5);
+  margin-top: calc(var(--formio-spacing) * 5);
 }
 
 .form-edit__actions > div > div {
@@ -50,5 +53,5 @@
 }
 
 .form-edit__actions > div > div > :not([hidden]) ~ :not([hidden]) {
-  margin-left: calc(var(--spacing) * 3);
+  margin-left: calc(var(--formio-spacing) * 3);
 }

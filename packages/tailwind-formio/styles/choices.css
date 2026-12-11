@@ -1,5 +1,6 @@
 .choices {
-  @apply relative mb-4;
+  @apply relative;
+  margin-bottom: calc(var(--formio-spacing) * 4);
   font-size: inherit;
   overflow: hidden;
 }
@@ -96,11 +97,14 @@
 }
 
 .choices[data-type*="select-one"] .choices__input {
-  @apply block w-full p-2.5 border-b-1 border-solid border-gray-300 bg-white m-0;
+  @apply block w-full border-b-1 border-solid border-gray-300 bg-white m-0;
+  padding: calc(var(--formio-spacing) * 2.5);
 }
 
 .choices[data-type*="select-one"] .choices__button {
-  @apply p-0 absolute right-0 -mt-2.5 mr-6 rounded-full opacity-50;
+  @apply p-0 absolute right-0 rounded-full opacity-50;
+  margin-top: calc(var(--formio-spacing) * -2.5);
+  margin-right: calc(var(--formio-spacing) * 6);
   background-image: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjEiIGhlaWdodD0iMjEiIHZpZXdCb3g9IjAgMCAyMSAyMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSIjMDAwIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0yLjU5Mi4wNDRsMTguMzY0IDE4LjM2NC0yLjU0OCAyLjU0OEwuMDQ0IDIuNTkyeiIvPjxwYXRoIGQ9Ik0wIDE4LjM2NEwxOC4zNjQgMGwyLjU0OCAyLjU0OEwyLjU0OCAyMC45MTJ6Ii8+PC9nPjwvc3ZnPg==);
   padding: 0;
   background-size: 8px;
@@ -124,7 +128,8 @@
 }
 
 .choices[data-type*="select-one"]:after {
-  @apply h-0 w-0 border-solid absolute border-0 h-full top-0 m-0 right-1.5;
+  @apply h-0 w-0 border-solid absolute border-0 h-full top-0 m-0;
+  right: calc(var(--formio-spacing) * 1.5);
   background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
   background-size: 1.5em 1.5em;
   background-repeat: no-repeat;
@@ -172,13 +177,16 @@
 
 .choices[data-type="select-multiple"] .form-control.ui,
 .choices[data-type="select-multiple"] .choices__inner {
-  @apply flex gap-1 flex-wrap;
+  @apply flex flex-wrap;
+  gap: var(--formio-spacing);
   padding-top: 6px;
 }
 
 .choices[data-type="select-multiple"] .form-control.ui .choices__item,
 .choices[data-type="select-multiple"] .choices__inner .choices__item {
-  @apply rounded-md bg-primary border-0 text-xs py-1 px-2;
+  @apply rounded-md bg-primary border-0 text-xs;
+  padding-inline: calc(var(--formio-spacing) * 2);
+  padding-block: var(--formio-spacing);
   font-weight: 600;
 }
 
@@ -190,7 +198,8 @@
 }
 
 .choices[data-type="select-multiple"]:after {
-  @apply h-0 w-0 border-solid absolute border-0 h-full top-0 m-0 right-1.5;
+  @apply h-0 w-0 border-solid absolute border-0 h-full top-0 m-0;
+  right: calc(var(--formio-spacing) * 1.5);
   background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
   background-size: 1.5em 1.5em;
   background-repeat: no-repeat;
@@ -238,7 +247,11 @@
 }
 
 .choices__list--multiple .choices__item {
-  @apply inline-flex align-middle rounded-sm py-1 px-2.5 text-xs font-semibold mr-1 mb-1 bg-primary-500 border-1 border-solid border-primary-600 text-white;
+  @apply inline-flex align-middle rounded-sm text-xs font-semibold bg-primary-500 border-1 border-solid border-primary-600 text-white;
+  margin-right: var(--formio-spacing);
+  margin-bottom: var(--formio-spacing);
+  padding-inline: calc(var(--formio-spacing) * 2.5);
+  padding-block: var(--formio-spacing);
   word-break: break-all;
   box-sizing: border-box;
 }
@@ -344,7 +357,8 @@
 }
 
 .choices__heading {
-  @apply font-semibold p-2.5 border-solid border-gray-200 text-gray-600;
+  @apply font-semibold border-solid border-gray-200 text-gray-600;
+  padding: calc(var(--formio-spacing) * 2.5);
   font-size: inherit;
 }
 
@@ -359,7 +373,8 @@
 }
 
 .choices__input {
-  @apply inline-block align-baseline bg-white pb-1 rounded-none border-0 max-w-full text-sm;
+  @apply inline-block align-baseline bg-white rounded-none border-0 max-w-full text-sm;
+  padding-bottom: var(--formio-spacing);
   margin-bottom: 5px;
   padding: 4px 0 4px 2px;
 }
@@ -400,7 +415,9 @@
   padding-top: 3px;
 }
 .form-group.-size-small .choices .choices__list--multiple .choices__item {
-  @apply py-0.5 px-1 text-xs;
+  @apply text-xs;
+  padding-inline: var(--formio-spacing);
+  padding-block: calc(var(--formio-spacing) * 0.5);
   margin-bottom: 3px;
 }
 .form-group.-size-small .choices .choices__input {

@@ -8,7 +8,8 @@ branch the specificity of the most specific one.
  */
 
 .badge {
-  @apply inline-flex px-1.5 font-bold text-center whitespace-nowrap items-center rounded-sm transition-colors;
+  @apply inline-flex font-bold text-center whitespace-nowrap items-center rounded-sm transition-colors;
+  padding-inline: calc(var(--formio-spacing) * 1.5);
   font-size: 75%;
 
   &:empty {

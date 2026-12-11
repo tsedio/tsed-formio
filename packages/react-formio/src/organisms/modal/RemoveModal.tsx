@@ -7,21 +7,21 @@ import { iconClass } from "../../utils/iconClass";
 
 function RemoveModalFooter({ value, valueToCompare, onSubmit, onClose, i18n = (f: string) => f }: ModalProps) {
   return (
-    <div className={"flex items-center justify-center bg-white p-2"}>
-      <button data-testid='customCloseModal' className={"btn btn-outline-dark mx-2"} onClick={onClose}>
+    <div className={"flex items-center justify-center bg-white formio-actions"}>
+      <button data-testid='customCloseModal' className={"btn btn-outline-dark formio-action"} onClick={onClose}>
         {i18n("Cancel")}
       </button>
       <button
         disabled={valueToCompare !== value}
         data-testid='customSubmitModal'
-        className={"btn btn-danger mx-2"}
+        className={"btn btn-danger formio-action"}
         onClick={(e) => {
           if (valueToCompare === value) {
             onSubmit(e);
           }
         }}
       >
-        <i className={clsx(iconClass(undefined, "trash"), "mr-2")} />
+        <i className={clsx(iconClass(undefined, "trash"), "formio-action-icon")} />
         {i18n("Remove")}
       </button>
     </div>
@@ -48,8 +48,8 @@ export function RemoveModal({ maxWidth = "300px", children, ...props }: PropsWit
       value={value}
       footer={RemoveModalFooter}
     >
-      <div className='px-4 pt-3 pb-5'>
-        <div className='pb-1'>
+      <div className='remove-modal-body'>
+        <div className='remove-modal-message'>
           {children}
           {i18n("To drop")} <strong>{props.valueToCompare}</strong>,&nbsp;
           {i18n("type the")}&nbsp;

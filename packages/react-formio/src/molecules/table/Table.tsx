@@ -90,7 +90,7 @@ export function Table<Data extends object = JSONRecord>({
       <div className='table-group-footer'>
         {props.data.length && pagination && enablePagination ? (
           <Pagination
-            className={"flex-1"}
+            className={"flex-auto"}
             canNextPage={tableInstance.getCanNextPage()}
             canPreviousPage={tableInstance.getCanPreviousPage()}
             pageIndex={pagination.pageIndex}

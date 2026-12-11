@@ -17,16 +17,16 @@ export function FormsCell(
   } = props;
 
   return (
-    <div className={"p-1"}>
-      <h4 className={"text-primary text-lg flex space-x-2 items-center"}>
+    <div className={"forms-cell"}>
+      <h4 className={"text-primary text-lg flex forms-cell-title items-center"}>
         <i className={cx(iconClass(undefined, "server"), "text-secondary")} />
         <span>{form.title}</span>
       </h4>
 
       <ul className='reset-list text-gray-500'>
         <li className={"text-sm"}>Name: {form.name || form.machineName}</li>
-        <li className='mt-5 flex space-x-1'>
-          <span className='badge bg-light flex space-x-1'>
+        <li className='forms-cell-tags flex'>
+          <span className='badge bg-light flex forms-cell-badge'>
             <i className={iconClass(undefined, "history")} />
             <span>Updated {moment(form.modified).fromNow()}</span>
           </span>
@@ -34,7 +34,7 @@ export function FormsCell(
           {(form.tags || []).map((tag, index) => (
             <button
               key={index}
-              className='badge badge-hover bg-secondary flex space-x-1'
+              className='badge badge-hover bg-secondary flex forms-cell-badge'
               onClick={stopPropagationWrapper(() => {
                 // props.setFilter("tags", tag);
                 // props.gotoPage(0);

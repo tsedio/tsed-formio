@@ -3,7 +3,10 @@
 }
 
 .page-link {
-  @apply relative block px-3 py-2 leading-normal -ml-px text-primary bg-white border-1 border-solid border-gray-300;
+  @apply relative block leading-normal -ml-px text-primary bg-white border-1 border-solid border-gray-300;
+  padding-inline: calc(var(--formio-spacing) * 3);
+  /* 38px tall, like the page size select next to it */
+  padding-block: calc(var(--formio-spacing) * 1.5);
 
   &:hover {
     @apply z-2 text-secondary no-underline bg-gray-200 border-gray-300;
@@ -35,8 +38,9 @@
   }
 }
 
+/* Centered items: a stretched `.pagination` would show its shadow below the page links */
 .pagination-group {
-  @apply flex;
+  @apply flex items-center;
   .form-group {
     @apply m-0;
   }

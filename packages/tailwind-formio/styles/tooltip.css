@@ -11,7 +11,7 @@
   }
 
   &[x-placement^="top"] {
-    @apply mb-1;
+    margin-bottom: var(--formio-spacing);
     padding: var(--height-arrow) 0;
 
     .tooltip-arrow {
@@ -25,7 +25,7 @@
     }
   }
   &[x-placement^="right"] {
-    @apply ml-1;
+    margin-left: var(--formio-spacing);
     padding: 0 var(--height-arrow);
 
     .tooltip-arrow {
@@ -45,7 +45,7 @@
     }
   }
   &[x-placement^="bottom"] {
-    @apply mt-1;
+    margin-top: var(--formio-spacing);
     padding: var(--height-arrow) 0;
 
     .tooltip-arrow {
@@ -59,7 +59,7 @@
     }
   }
   &[x-placement^="left"] {
-    @apply mr-1;
+    margin-right: var(--formio-spacing);
     padding: 0 var(--height-arrow);
 
     .tooltip-arrow {
@@ -77,5 +77,7 @@
 }
 
 .tooltip-inner {
-  @apply px-2 py-1 text-white text-center text-sm bg-black rounded-xs max-w-xs;
+  @apply text-white text-center text-sm bg-black rounded-xs max-w-xs;
+  padding-inline: calc(var(--formio-spacing) * 2);
+  padding-block: var(--formio-spacing);
 }

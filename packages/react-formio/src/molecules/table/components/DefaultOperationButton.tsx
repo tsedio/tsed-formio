@@ -33,7 +33,7 @@ export function DefaultOperationButton<Data extends object = JSONRecord>(props: 
           <i className={iconClass(undefined, icon)} /> {title && " "}
         </>
       ) : null}
-      {title && <span className={icon && title ? "ml-1" : ""}>{i18n(title)}</span>}
+      {title && <span className={icon && title ? "operation-button-label" : ""}>{i18n(title)}</span>}
     </button>
   );
 }

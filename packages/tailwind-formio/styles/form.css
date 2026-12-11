@@ -1,5 +1,5 @@
 .form-group {
-  @apply mb-5;
+  margin-bottom: calc(var(--formio-spacing) * 5);
 
   &:last-child {
     @apply mb-0;
@@ -11,7 +11,7 @@
 }
 
 .builder-component > .form-group {
-  @apply mb-5;
+  margin-bottom: calc(var(--formio-spacing) * 5);
 }
 
 input.form-control,
@@ -22,12 +22,16 @@ select.form-control {
 }
 
 .form-control {
-  @apply appearance-none bg-white leading-normal px-3 py-2 block w-full rounded-md border-1 border-gray-300 shadow-xs;
+  @apply appearance-none bg-white leading-normal block w-full rounded-md border-1 border-gray-300 shadow-xs;
+  padding-inline: calc(var(--formio-spacing) * 3);
+  padding-block: calc(var(--formio-spacing) * 2);
 }
 
 .form-group.-size-small {
   .form-control {
-    @apply px-2 py-1 text-sm;
+    @apply text-sm;
+    padding-inline: calc(var(--formio-spacing) * 2);
+    padding-block: var(--formio-spacing);
     min-height: 32px;
     height: 32px;
   }
@@ -64,7 +68,8 @@ select.form-control {
   }
 
   .help-block {
-    @apply p-3 block;
+    @apply block;
+    padding: calc(var(--formio-spacing) * 3);
     @apply text-red-700;
   }
 
@@ -105,10 +110,11 @@ textarea.form-control::placeholder {
 
 select.form-control {
   /* @formio/js >= 5.7 sets `select.form-control { appearance: auto }`, which shows the native arrow next to ours. */
-  @apply appearance-none bg-no-repeat pr-10;
+  @apply appearance-none bg-no-repeat;
+  padding-right: calc(var(--formio-spacing) * 10);
   print-color-adjust: exact;
   background-size: 1.5em 1.5em;
-  background-position: right calc(var(--spacing) * 2) center;
+  background-position: right calc(var(--formio-spacing) * 2) center;
   background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
 
   &:focus::-ms-value {
@@ -118,7 +124,8 @@ select.form-control {
 
 select.form-control[size],
 select.form-control[multiple] {
-  @apply h-auto pr-3;
+  @apply h-auto;
+  padding-right: calc(var(--formio-spacing) * 3);
   background-image: none;
 }
 
@@ -132,7 +139,8 @@ textarea.form-control {
 }
 
 .form-text {
-  @apply block mt-1;
+  @apply block;
+  margin-top: var(--formio-spacing);
 
   &.error {
     @apply text-red-600 text-sm;
@@ -147,21 +155,27 @@ textarea.form-control {
 }
 
 .col-form-label {
-  @apply flex items-center pt-1 pb-2 m-0;
+  @apply flex items-center m-0;
+  padding-top: var(--formio-spacing);
+  padding-bottom: calc(var(--formio-spacing) * 2);
 }
 
 .field-required:after {
-  @apply z-0 ml-1;
+  @apply z-0;
+  margin-left: var(--formio-spacing);
 }
 
 /* formio >= 5.3 renders the required marker as a span and hides `.col-form-label.field-required::after` */
 .required-star {
-  @apply ml-1 text-red-600;
+  @apply text-red-600;
+  margin-left: var(--formio-spacing);
 }
 
 @layer base {
   .formio-component hr,
   hr {
-    @apply border-gray-300 mx-20 mb-5;
+    @apply border-gray-300;
+    margin-inline: calc(var(--formio-spacing) * 20);
+    margin-bottom: calc(var(--formio-spacing) * 5);
   }
 }

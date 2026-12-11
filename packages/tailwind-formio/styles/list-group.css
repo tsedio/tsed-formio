@@ -1,7 +1,8 @@
 /* Base class - Easily usable on <ul>, <ol>, or <div> */
 
 .list-group {
-  @apply flex flex-col pl-0 mb-5;
+  @apply flex flex-col pl-0;
+  margin-bottom: calc(var(--formio-spacing) * 5);
 }
 
 /* Interactive list items
@@ -27,7 +28,9 @@ Use on `li`s or `div`s within the `.list-group` parent.
 */
 
 .list-group-item {
-  @apply relative block py-2 px-4 -mb-px bg-white border-1 border-solid border-gray-300;
+  @apply relative block -mb-px bg-white border-1 border-solid border-gray-300;
+  padding-inline: calc(var(--formio-spacing) * 4);
+  padding-block: calc(var(--formio-spacing) * 2);
 
   &.list-group-header {
     @apply bg-gray-200;

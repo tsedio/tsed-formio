@@ -73,7 +73,7 @@ export function FormParameters({
           className={"mb-0"}
           description={
             <span className={"text-xxs flex items-center"}>
-              <i className={"bx bx-link ml-1 mr-1"} />
+              <i className={"bx bx-link form-parameters-link-icon"} />
               {`${baseUrl}/${form.path}`}
             </span>
           }
