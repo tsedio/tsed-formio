@@ -22,7 +22,7 @@ select.form-control {
 }
 
 .form-control {
-  @apply appearance-none bg-white leading-normal block w-full rounded-md border-1 border-gray-300 shadow-xs;
+  @apply appearance-none bg-white leading-normal block w-full rounded-formio-md border-1 border-formio-gray-300 shadow-formio-xs;
   padding-inline: calc(var(--formio-spacing) * 3);
   padding-block: calc(var(--formio-spacing) * 2);
 }
@@ -39,21 +39,21 @@ select.form-control {
 
 .form-control:disabled,
 .form-control[readonly] {
-  @apply bg-gray-200 border-transparent shadow-none;
+  @apply bg-formio-gray-200 border-transparent shadow-none;
 }
 
 .formio-modified:not(.has-error) {
   label {
-    @apply text-green-600;
+    @apply text-formio-success-600;
   }
 
   .form-control {
-    @apply border-green-600;
+    @apply border-formio-success-600;
 
     &:focus {
-      @apply outline-hidden border-green-300 ring-3 ring-green-200/50;
+      @apply outline-hidden border-formio-success-300 ring-3 ring-formio-success-200/50;
       outline-offset: 2px;
-      border-color: var(--color-green-600);
+      border-color: var(--formio-color-success-600);
     }
   }
 }
@@ -64,40 +64,40 @@ select.form-control {
 .has-error {
   label,
   .error {
-    @apply text-red-600;
+    @apply text-formio-danger-600;
   }
 
   .help-block {
     @apply block;
     padding: calc(var(--formio-spacing) * 3);
-    @apply text-red-700;
+    @apply text-formio-danger-700;
   }
 
   .form-control {
-    @apply border-red-600;
+    @apply border-formio-danger-600;
 
     &:focus {
-      @apply outline-hidden border-red-300 ring-3 ring-red-200/50;
+      @apply outline-hidden border-formio-danger-300 ring-3 ring-formio-danger-200/50;
       outline-offset: 2px;
-      border-color: var(--color-red-600);
+      border-color: var(--formio-color-danger-600);
     }
   }
 }
 
 input.form-control::placeholder,
 textarea.form-control::placeholder {
-  @apply text-gray-500 opacity-100;
+  @apply text-formio-gray-500 opacity-100;
 }
 
 .form-control:focus {
-  @apply outline-hidden border-primary-300 ring-3 ring-primary-50/50;
+  @apply outline-hidden border-formio-primary-300 ring-3 ring-formio-primary-50/50;
   outline-offset: 2px;
-  border-color: var(--color-blue-600);
+  border-color: var(--formio-color-info-600);
 }
 
 .form-control:disabled,
 .form-control[readonly] {
-  @apply bg-gray-300 opacity-100;
+  @apply bg-formio-gray-300 opacity-100;
 }
 
 ::-webkit-datetime-edit-fields-wrapper {
@@ -143,12 +143,12 @@ textarea.form-control {
   margin-top: var(--formio-spacing);
 
   &.error {
-    @apply text-red-600 text-sm;
+    @apply text-formio-danger-600 text-sm;
   }
 }
 
 .text-muted {
-  @apply text-gray-500;
+  @apply text-formio-gray-500;
   &[ref="tooltip"] {
     @apply text-white;
   }
@@ -167,14 +167,14 @@ textarea.form-control {
 
 /* formio >= 5.3 renders the required marker as a span and hides `.col-form-label.field-required::after` */
 .required-star {
-  @apply text-red-600;
+  @apply text-formio-danger-600;
   margin-left: var(--formio-spacing);
 }
 
 @layer base {
   .formio-component hr,
   hr {
-    @apply border-gray-300;
+    @apply border-formio-gray-300;
     margin-inline: calc(var(--formio-spacing) * 20);
     margin-bottom: calc(var(--formio-spacing) * 5);
   }

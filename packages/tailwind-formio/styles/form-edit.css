@@ -10,7 +10,7 @@
 .form-edit {
   @apply flex;
   padding-bottom: calc(var(--formio-spacing) * 5);
-  @apply border-b-1 border-solid border-gray-200;
+  @apply border-b-1 border-solid border-formio-gray-200;
 }
 
 .form-edit > :not([hidden]) ~ :not([hidden]) {

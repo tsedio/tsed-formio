@@ -1,5 +1,5 @@
 .alert {
-  @apply relative border-1 border-solid border rounded-xs;
+  @apply relative border-1 border-solid border rounded-formio-xs;
   margin-bottom: calc(var(--formio-spacing) * 4);
   padding-inline: calc(var(--formio-spacing) * 4);
   padding-block: calc(var(--formio-spacing) * 3);
@@ -47,33 +47,33 @@
 }
 
 .alert-primary {
-  @apply text-primary-900 bg-primary-100 border-primary-200;
+  @apply text-formio-primary-900 bg-formio-primary-100 border-formio-primary-200;
 }
 
 .alert-secondary {
-  @apply text-secondary-900 bg-secondary-100 border-secondary-200;
+  @apply text-formio-secondary-900 bg-formio-secondary-100 border-formio-secondary-200;
 }
 
 .alert-success {
-  @apply text-green-900 bg-green-100 border-green-200;
+  @apply text-formio-success-900 bg-formio-success-100 border-formio-success-200;
 }
 
 .alert-danger {
-  @apply text-red-900 bg-red-100 border-red-200;
+  @apply text-formio-danger-900 bg-formio-danger-100 border-formio-danger-200;
 }
 
 .alert-warning {
-  @apply text-yellow-900 bg-yellow-100 border-yellow-200;
+  @apply text-formio-warning-900 bg-formio-warning-100 border-formio-warning-200;
 }
 
 .alert-info {
-  @apply text-blue-900 bg-blue-100 border-blue-200;
+  @apply text-formio-info-900 bg-formio-info-100 border-formio-info-200;
 }
 
 .alert-light {
-  @apply text-gray-600 bg-white border-white;
+  @apply text-formio-gray-600 bg-white border-white;
 }
 
 .alert-dark {
-  @apply text-gray-900 bg-gray-100 border-gray-200;
+  @apply text-formio-gray-900 bg-formio-gray-100 border-formio-gray-200;
 }

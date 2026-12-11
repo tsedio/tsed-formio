@@ -64,15 +64,15 @@ export default defineConfig({
 
 ### 4. Remove `tailwind.config.js`
 
-Move your customizations to an `@theme` block:
+Move your customizations to the `--formio-*` design tokens:
 
 ```css
 @import "tailwindcss";
 @import "@tsed/tailwind-formio/theme.css";
 
-@theme {
-  --color-primary: #6d28d9;
-  --color-primary-600: #6d28d9;
+:root {
+  --formio-color-primary: #6d28d9;
+  --formio-color-primary-600: #6d28d9;
 }
 ```
 
@@ -90,16 +90,13 @@ Main renames: `shadow-sm` → `shadow-xs`, `shadow` → `shadow-sm`, `rounded-sm
 
 ---
 
-## What the theme keeps for you
+## Design tokens
 
-`theme.css` restores the Tailwind v3 defaults the templates were designed with:
+`theme.css` does not change the theme of your application. The styles, the Form.io templates and the react-formio components read their own `--formio-*` variables (`--formio-spacing`, `--formio-font-family`, `--formio-color-primary-*`, `--formio-color-secondary-*`, `--formio-color-gray-*`, `--formio-color-danger-*`, `--formio-color-success-*`, `--formio-color-warning-*`, `--formio-color-info-*`, `--formio-radius-*`, `--formio-shadow-*`), declared on `:root`. Override them to map Form.io to your design system. Their defaults keep the previous rendering. The [Tailwind theme](?path=/docs/styling-tailwind--docs) page lists every token, and the _Theme tokens_ story shows a mapping.
 
-- the default palette (`gray`, `blue`, `red`…) keeps the Tailwind v3 hex values instead of the v4 OKLCH colors,
-- borders default to `gray-200` instead of `currentColor`,
-- placeholders use `gray-400`,
-- buttons get `cursor: pointer`.
-
-Override them in your own `@layer base` or `@theme` block if you prefer the Tailwind v4 defaults. The [Tailwind theme](?path=/docs/styling-tailwind--docs) page lists every token.
+- The spacing does not follow `--spacing`: a theme with a 1px scale does not change the forms. `--spacing-30` and `--spacing-32` are removed.
+- The Tailwind v3 defaults the templates were designed with (borders default to `gray-200`, placeholders use `gray-400`, buttons get `cursor: pointer`) and the Form.io font apply inside the Form.io forms, builders and dialogs and the react-formio components only.
+- Before, `theme.css` also set the Tailwind CSS v3 palette, `primary` / `secondary`, `--font-sans`, `--radius-full`, `--height-8` and `--max-width-sm` … `--max-width-5xl` for the whole application. Import `@tsed/tailwind-formio/legacy-theme.css` after `theme.css` if your own classes rely on them. See `docs/migrations/tailwind-v4.md`.
 
 ## Visual differences to check
 

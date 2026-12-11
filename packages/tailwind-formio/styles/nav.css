@@ -18,16 +18,16 @@
 }
 
 .card-tabs .card-header-tabs .nav-item.active .nav-link {
-  @apply bg-white border-gray-300 text-secondary;
+  @apply bg-white border-formio-gray-300 text-formio-secondary;
 }
 
 .card-tabs .card-header-tabs .nav-item.active .nav-border {
-  @apply border-primary;
+  @apply border-formio-primary;
 }
 
 .card-tabs .card-header-tabs .nav-link {
   @apply relative inline-flex flex-col items-stretch overflow-hidden text-xs transition-colors;
-  @apply bg-transparent border-transparent text-gray-darker;
+  @apply bg-transparent border-transparent text-formio-gray-darker;
   @apply cursor-pointer border-1 border-solid rounded-none border-b-0 relative;
   padding-inline: calc(var(--formio-spacing) * 3);
   padding-block: calc(var(--formio-spacing) * 2);

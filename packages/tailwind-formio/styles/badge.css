@@ -8,7 +8,7 @@ branch the specificity of the most specific one.
  */
 
 .badge {
-  @apply inline-flex font-bold text-center whitespace-nowrap items-center rounded-sm transition-colors;
+  @apply inline-flex font-bold text-center whitespace-nowrap items-center rounded-formio-sm transition-colors;
   padding-inline: calc(var(--formio-spacing) * 1.5);
   font-size: 75%;
 
@@ -38,113 +38,113 @@ a .badge {
 Make them extra rounded with a modifier to replace v3's badges.
  */
 .badge.bg-primary {
-  @apply text-white border-primary;
+  @apply text-white bg-formio-primary border-formio-primary;
 }
 
 a .badge.bg-primary:hover,
 .badge-hover.bg-primary:hover {
-  @apply text-white bg-gray-800 border-gray-800;
+  @apply text-white bg-formio-gray-800 border-formio-gray-800;
 }
 
 a .badge.bg-primary:focus,
 .badge-hover.bg-primary:focus {
-  @apply bg-gray-800 border-gray-800 text-gray-800;
+  @apply bg-formio-gray-800 border-formio-gray-800 text-formio-gray-800;
 }
 
 .badge.bg-secondary {
-  @apply text-white border-secondary;
+  @apply text-white bg-formio-secondary border-formio-secondary;
 }
 
 a .badge.bg-secondary:hover,
 .badge-hover.bg-secondary:hover {
-  @apply text-white bg-secondary-800 border-secondary-800;
+  @apply text-white bg-formio-secondary-800 border-formio-secondary-800;
 }
 
 a .badge.bg-secondary:focus,
 .badge-hover.bg-secondary:focus {
-  @apply bg-secondary-800 border-secondary-800;
+  @apply bg-formio-secondary-800 border-formio-secondary-800;
 }
 
 .badge.bg-success {
-  @apply text-white bg-green-600 border-green-600;
+  @apply text-white bg-formio-success-600 border-formio-success-600;
 }
 
 a .badge.bg-success:hover,
 .badge-hover.bg-success:hover {
-  @apply text-white bg-green-800 border-green-800;
+  @apply text-white bg-formio-success-800 border-formio-success-800;
 }
 
 a .badge.bg-success:focus,
 .badge-hover.bg-success:focus {
-  @apply bg-green-800 border-green-800 text-green-800;
+  @apply bg-formio-success-800 border-formio-success-800 text-formio-success-800;
 }
 
 .badge.bg-danger {
-  @apply text-white bg-red-600 border-red-600;
+  @apply text-white bg-formio-danger-600 border-formio-danger-600;
 }
 
 a .badge.bg-danger:hover,
 .badge-hover.bg-danger:hover {
-  @apply text-white bg-red-800 border-red-800;
+  @apply text-white bg-formio-danger-800 border-formio-danger-800;
 }
 
 a .badge.bg-danger:focus,
 .badge-hover.bg-danger:focus {
-  @apply bg-red-800 border-red-800 text-red-800;
+  @apply bg-formio-danger-800 border-formio-danger-800 text-formio-danger-800;
 }
 
 .badge.bg-warning {
-  @apply text-white bg-yellow-600 border-yellow-600;
+  @apply text-white bg-formio-warning-600 border-formio-warning-600;
 }
 
 a .badge.bg-warning:hover,
 .badge-hover.bg-warning:hover {
-  @apply text-white bg-yellow-800 border-yellow-800;
+  @apply text-white bg-formio-warning-800 border-formio-warning-800;
 }
 
 a .badge.bg-warning:focus,
 .badge-hover.bg-warning:focus {
-  @apply bg-yellow-800 border-yellow-800 text-yellow-800;
+  @apply bg-formio-warning-800 border-formio-warning-800 text-formio-warning-800;
 }
 
 .badge.bg-info {
-  @apply text-white bg-blue-600 border-blue-600;
+  @apply text-white bg-formio-info-600 border-formio-info-600;
 }
 
 a .badge.bg-info:hover,
 .badge-hover.bg-info:hover {
-  @apply text-white bg-blue-800 border-blue-800;
+  @apply text-white bg-formio-info-800 border-formio-info-800;
 }
 
 a .badge.bg-info:focus,
 .badge-hover.bg-info:focus {
-  @apply bg-blue-800 border-blue-800 text-blue-800;
+  @apply bg-formio-info-800 border-formio-info-800 text-formio-info-800;
 }
 
 .badge.bg-light {
-  @apply text-gray-600 bg-gray-200 border-gray-200;
+  @apply text-formio-gray-600 bg-formio-gray-200 border-formio-gray-200;
 }
 
 a .badge.bg-light:hover,
 .badge-hover.bg-light:hover {
-  @apply text-gray-800 bg-gray-300 border-gray-300;
+  @apply text-formio-gray-800 bg-formio-gray-300 border-formio-gray-300;
 }
 
 a .badge.bg-light:focus,
 .badge-hover.bg-light:focus {
-  @apply bg-gray-300 border-gray-300 text-gray-800;
+  @apply bg-formio-gray-300 border-formio-gray-300 text-formio-gray-800;
 }
 
 .badge.bg-dark {
-  @apply text-white bg-gray-600 border-gray-600;
+  @apply text-white bg-formio-gray-600 border-formio-gray-600;
 }
 
 a .badge.bg-dark:hover,
 .badge-hover.bg-dark:hover {
-  @apply text-white bg-gray-800 border-gray-800;
+  @apply text-white bg-formio-gray-800 border-formio-gray-800;
 }
 
 a .badge.bg-dark:focus,
 .badge-hover.bg-dark:focus {
-  @apply bg-gray-800 border-gray-800 text-gray-800;
+  @apply bg-formio-gray-800 border-formio-gray-800 text-formio-gray-800;
 }

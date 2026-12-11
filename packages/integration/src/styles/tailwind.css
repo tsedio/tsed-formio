@@ -1,4 +1,5 @@
 @import "tailwindcss";
 @import "@tsed/tailwind-formio/theme.css";
+@import "@tsed/tailwind-formio/legacy-theme.css";
 
 @source "../../../react-formio/src";

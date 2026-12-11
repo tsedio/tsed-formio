@@ -12,7 +12,7 @@ export interface LoaderProps extends ComponentPropsWithoutRef<"div"> {
 
 export function Loader({
   isActive,
-  color = "text-primary",
+  color = "text-formio-primary",
   icon = "loader",
   iconset,
   className = "",

@@ -1,5 +1,5 @@
 .breadcrumb {
-  @apply flex flex-wrap items-center list-none rounded-sm;
+  @apply flex flex-wrap items-center list-none rounded-formio-sm;
   margin-bottom: calc(var(--formio-spacing) * 4);
   padding-inline: calc(var(--formio-spacing) * 4);
   padding-block: calc(var(--formio-spacing) * 2);
@@ -24,13 +24,13 @@
     padding-left: calc(var(--formio-spacing) * 2);
 
     &::before {
-      @apply inline-block text-secondary;
+      @apply inline-block text-formio-secondary;
       padding-right: calc(var(--formio-spacing) * 2);
       content: ">";
     }
   }
 
   &.active {
-    @apply text-gray-600;
+    @apply text-formio-gray-600;
   }
 }

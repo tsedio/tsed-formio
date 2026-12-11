@@ -8,7 +8,7 @@
 
 .form-check-input {
   @apply appearance-none p-0 inline-block align-middle shrink-0 bg-white border-1;
-  @apply rounded-sm border-gray-300 text-primary-600 shadow-xs;
+  @apply rounded-formio-sm border-formio-gray-300 text-formio-primary-600 shadow-formio-xs;
   margin-right: calc(var(--formio-spacing) * 2);
   print-color-adjust: exact;
   background-origin: border-box;
@@ -18,11 +18,11 @@
 
   &:focus {
     outline-offset: 2px;
-    @apply outline-hidden border-primary-300 ring-3 ring-primary-50/50 ring-offset-2;
+    @apply outline-hidden border-formio-primary-300 ring-3 ring-formio-primary-50/50 ring-offset-2;
   }
 
   &[type="radio"] {
-    @apply rounded-full;
+    @apply rounded-formio-full;
   }
 
   &[type="checkbox"]:indeterminate,
@@ -49,6 +49,6 @@
   }
 
   &:disabled ~ span {
-    @apply text-gray-600;
+    @apply text-formio-gray-600;
   }
 }

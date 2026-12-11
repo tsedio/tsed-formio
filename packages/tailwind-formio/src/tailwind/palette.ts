@@ -1,5 +1,5 @@
 /**
- * Tailwind CSS v3 color palette (hex values), as declared in `theme.css`.
+ * Tailwind CSS v3 color palette (hex values), as declared in `legacy-theme.css`.
  * Generated from tailwindcss@3.4.17. Keep both files in sync.
  */
 export const palette = {

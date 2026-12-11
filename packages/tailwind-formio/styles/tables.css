@@ -7,7 +7,7 @@
 
 .table th,
 .table td {
-  @apply align-top text-left border-t-1 border-solid border-gray-300 dark:border-gray-700;
+  @apply align-top text-left border-t-1 border-solid border-formio-gray-300 dark:border-formio-gray-700;
   padding: calc(var(--formio-spacing) * 3);
 }
 
@@ -22,12 +22,12 @@
 }
 
 .table thead th {
-  @apply border-b-2 border-solid border-gray-300 dark:border-gray-700;
+  @apply border-b-2 border-solid border-formio-gray-300 dark:border-formio-gray-700;
   border-style: solid;
 }
 
 .table tbody + tbody {
-  @apply border-t-2 border-solid border-gray-300 dark:border-gray-700;
+  @apply border-t-2 border-solid border-formio-gray-300 dark:border-formio-gray-700;
   border-style: solid;
 }
 
@@ -65,12 +65,12 @@
 /* Border versions - Add or remove borders all around the table and between all the columns. */
 
 .table-bordered {
-  @apply border-1 border-solid border-gray-300 dark:border-gray-700;
+  @apply border-1 border-solid border-formio-gray-300 dark:border-formio-gray-700;
 }
 
 .table-bordered th,
 .table-bordered td {
-  @apply border-1 border-solid border-gray-300 dark:border-gray-700;
+  @apply border-1 border-solid border-formio-gray-300 dark:border-formio-gray-700;
 }
 
 .table-bordered thead th,
@@ -88,17 +88,17 @@
 /* Zebra-striping - Default zebra-stripe styles (alternating gray and transparent backgrounds) */
 
 .table-striped tbody tr:nth-of-type(odd) {
-  @apply bg-gray-100 dark:bg-gray-800;
+  @apply bg-formio-gray-100 dark:bg-formio-gray-800;
 }
 
 /* Hover effect - Placed here since it has to come after the potential zebra striping */
 
 .table-hover tbody tr {
-  @apply hover:text-gray-900 hover:bg-gray-200 dark:hover:bg-gray-700 dark:hover:text-gray-100;
+  @apply hover:text-formio-gray-900 hover:bg-formio-gray-200 dark:hover:bg-formio-gray-700 dark:hover:text-formio-gray-100;
 }
 
 .table-group {
-  @apply border-1 border-gray-300 dark:border-gray-700 flex flex-col w-full;
+  @apply border-1 border-formio-gray-300 dark:border-formio-gray-700 flex flex-col w-full;
 }
 
 .table-group .table-group-body {
@@ -127,7 +127,7 @@
 
 /* The footer draws the top border so it spans the full width, not only the width of the pagination and the actions bar */
 .table-group .table-group-footer:has(.pagination-group) {
-  @apply border-t-1 border-gray-300 dark:border-gray-700;
+  @apply border-t-1 border-formio-gray-300 dark:border-formio-gray-700;
 }
 
 /* An empty table already ends with the bottom border of its header */

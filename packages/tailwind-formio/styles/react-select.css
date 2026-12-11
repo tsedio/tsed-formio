@@ -4,17 +4,17 @@
 }
 
 .react-select-container .react-select__control {
-  @apply appearance-none bg-white leading-normal w-full rounded-md border-1 border-gray-300;
+  @apply appearance-none bg-white leading-normal w-full rounded-formio-md border-1 border-formio-gray-300;
 }
 
 .react-select-container .react-select__control--is-focused {
-  @apply outline-hidden border-primary-300 ring-3 ring-primary-50/50;
+  @apply outline-hidden border-formio-primary-300 ring-3 ring-formio-primary-50/50;
   outline-offset: 2px;
-  border-color: var(--color-blue-600);
+  border-color: var(--formio-color-info-600);
 }
 
 .react-select-container .react-select__multi-value {
-  @apply bg-primary-600 text-white rounded-md;
+  @apply bg-formio-primary-600 text-white rounded-formio-md;
 }
 
 .react-select-container .react-select__multi-value__label {
@@ -80,7 +80,7 @@
   margin-bottom: 1px;
 }
 .form-group.-size-small .react-select-container .react-select__placeholder {
-  @apply text-gray-500;
+  @apply text-formio-gray-500;
 }
 .form-group.-size-small .react-select-container .react-select__option,
 .form-group.-size-small .react-select-container .react-select__placeholder,
