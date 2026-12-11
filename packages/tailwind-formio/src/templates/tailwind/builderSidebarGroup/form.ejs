@@ -23,7 +23,7 @@
     aria-labelledby="heading-{{ctx.groupKey}}"
     ref="sidebar-group"
   >
-    <div id="group-container-{{ctx.groupKey}}" class="card-body no-drop p-2" ref="sidebar-container">
+    <div id="group-container-{{ctx.groupKey}}" class="card-body no-drop formio-sidebar-group-body" ref="sidebar-container">
       {% if (ctx.group.componentOrder.length || ctx.subgroups.length) { %}
         {% !ctx.group.componentOrder || ctx.group.componentOrder.forEach(function(componentKey) { %}
           <span

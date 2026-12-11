@@ -1,14 +1,76 @@
-import { Meta } from '@storybook/addon-docs/blocks';
+import { ColorItem, ColorPalette, Meta } from "@storybook/addon-docs/blocks";
 
-<Meta title="Tailwind"/>
+import { themeColors } from "../tailwind/theme.ts";
 
-<style>{`
-.sbdocs-wrapper {
-  padding: 0 !important;
+<Meta title='Tailwind' />
+
+export const shades = (name) =>
+  Object.fromEntries(
+    Object.keys(themeColors[name]).map((key) => [key, `var(--formio-color-${name}${key === "DEFAULT" ? "" : `-${key}`})`])
+  );
+
+# Tailwind theme
+
+The Form.io styles, templates and react-formio components read their own design tokens, the `--formio-*` CSS variables
+declared on `:root` by `@tsed/tailwind-formio/theme.css`. They are not part of the Tailwind `@theme`, so they never replace a
+token of your theme. Override them on `:root`, or on any parent element, to map Form.io to your design system:
+
+```css
+@import "tailwindcss";
+@import "@tsed/tailwind-formio/theme.css";
+
+:root {
+  --formio-color-primary: hsla(260, 80%, 45%, 1);
+  --formio-color-primary-600: hsla(260, 80%, 45%, 1);
 }
-.sbdocs .sbdocs-content {
-  max-width: 100%;
-}
-`}</style>
+```
 
-<iframe src="./tailwind.html" style={{width: "100vw", height: "100vh"}}/>
+The _Styling/Formiojs/Theme tokens_ story shows the components with tokens mapped to another design system.
+
+## Colors
+
+<ColorPalette>
+  <ColorItem title='primary' subtitle='--formio-color-primary-*' colors={shades("primary")} />
+  <ColorItem title='secondary' subtitle='--formio-color-secondary-*' colors={shades("secondary")} />
+  <ColorItem title='gray-darker' subtitle='--formio-color-gray-darker' colors={{ "gray-darker": "var(--formio-color-gray-darker)" }} />
+</ColorPalette>
+
+`--formio-color-gray-*`, `--formio-color-danger-*`, `--formio-color-success-*`, `--formio-color-warning-*` and
+`--formio-color-info-*` (shades `50` to `950`) default to the Tailwind CSS v3 `gray`, `red`, `green`, `yellow` and `blue`.
+The styles use them through the `formio` utilities (`bg-formio-gray-100`, `text-formio-danger-800`…).
+
+| Variable                                                                                                     | Value                                        |
+| ------------------------------------------------------------------------------------------------------------ | -------------------------------------------- |
+| `--formio-font-family`                                                                                       | `"Source Sans Pro", sans-serif`              |
+| `--formio-radius-xs` / `--formio-radius-sm` / `--formio-radius-md` / `--formio-radius-full`                  | `0.125rem` / `0.25rem` / `0.375rem` / `100%` |
+| `--formio-shadow`, `--formio-shadow-xs`, `--formio-shadow-sm`, `--formio-shadow-md`, `--formio-shadow-inner` | Tailwind CSS v4 shadows                      |
+
+## Spacing
+
+The styles, the Form.io templates and the react-formio components do not use the Tailwind spacing scale (`--spacing`).
+They use `--formio-spacing` (`0.25rem`), declared on `:root`. Your theme can change `--spacing` without changing
+the forms. To make the forms denser or looser, override the Form.io unit instead:
+
+```css
+:root {
+  --formio-spacing: 0.2rem;
+}
+```
+
+## Other tokens
+
+`theme.css` adds these keys to your `@theme`. Their names do not exist in the default Tailwind theme.
+
+| Variable                                                          | Value                              | Example class       |
+| ----------------------------------------------------------------- | ---------------------------------- | ------------------- |
+| `--text-micro` / `--text-xxs` / `--text-md`                       | `0.5rem` / `0.625rem` / `1.125rem` | `text-xxs`          |
+| `--font-weight-hairline`                                          | `100`                              | `font-hairline`     |
+| `--min-width-site`, `--min-width-input-*`, `--min-width-button-*` | see `theme.css`                    | `min-w-input-small` |
+| `--max-width-site`, `--max-width-site-*`                          | `73.75rem`, …                      | `max-w-site`        |
+
+## Previous global theme
+
+`@tsed/tailwind-formio/legacy-theme.css` restores the global values `theme.css` used to set, for your own classes:
+the Tailwind CSS v3 palette (hex values), `--color-primary-*`, `--color-secondary-*`, `--color-gray-darker`,
+`--font-sans` / `--font-serif` / `--font-brand` / `--font-source` / `--font-inconsolata`, `--radius-half` / `--radius-full`,
+`--height-8` / `--height-32`, and `--max-width-sm` … `--max-width-5xl`.

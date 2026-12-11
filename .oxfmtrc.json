@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 140,
+  "singleQuote": false,
+  "jsxSingleQuote": true,
+  "semi": true,
+  "tabWidth": 2,
+  "bracketSpacing": true,
+  "arrowParens": "always",
+  "trailingComma": "none",
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    "**/node_modules",
+    "docs",
+    "docs-references",
+    "**/lib",
+    "**/build",
+    "**/dist",
+    "**/coverage",
+    "**/.nyc_output",
+    "*-lock.json",
+    "*.lock",
+    "benchmarks.*",
+    "**/generated",
+    "**/styles/fonts",
+    "public/mockServiceWorker.js"
+  ]
+}

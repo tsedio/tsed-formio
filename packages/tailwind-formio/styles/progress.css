@@ -1,7 +1,8 @@
 .progress {
-  @apply flex h-4 overflow-hidden text-xs bg-gray-200 rounded shadow-sm;
+  @apply flex overflow-hidden text-xs bg-formio-gray-200 rounded-formio-sm shadow-formio-xs;
+  height: calc(var(--formio-spacing) * 4);
 }
 
 .progress-bar {
-  @apply flex flex-col justify-center text-white text-center whitespace-nowrap bg-primary transition-all duration-500 ease-linear;
+  @apply flex flex-col justify-center text-white text-center whitespace-nowrap bg-formio-primary transition-all duration-500 ease-linear;
 }

@@ -55,7 +55,13 @@ export function FormSettings(props: FormSettingsProps) {
     <div>
       <Form<FormSettingsType> form={form} submission={submission} onChange={onChange} options={props.options} />
 
-      <button data-testid='submit' disabled={!isValid} className={"mt-5 btn btn-primary"} onClick={onSubmit} type={"submit"}>
+      <button
+        data-testid='submit'
+        disabled={!isValid}
+        className={"form-settings-submit btn btn-primary"}
+        onClick={onSubmit}
+        type={"submit"}
+      >
         {t("Save settings")}
       </button>
     </div>

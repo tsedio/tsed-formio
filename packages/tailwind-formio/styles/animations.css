@@ -202,8 +202,8 @@
 
   10%,
   20% {
-    -webkit-transform: scale3d(.95, .95, .95) rotate3d(0, 0, 1, -10deg);
-    transform: scale3d(.95, .95, .95) rotate3d(0, 0, 1, -10deg);
+    -webkit-transform: scale3d(0.95, 0.95, 0.95) rotate3d(0, 0, 1, -10deg);
+    transform: scale3d(0.95, 0.95, 0.95) rotate3d(0, 0, 1, -10deg);
   }
 
   30%,
@@ -235,8 +235,8 @@
 
   10%,
   20% {
-    -webkit-transform: scale3d(.95, .95, .95) rotate3d(0, 0, 1, -10deg);
-    transform: scale3d(.95, .95, .95) rotate3d(0, 0, 1, -10deg);
+    -webkit-transform: scale3d(0.95, 0.95, 0.95) rotate3d(0, 0, 1, -10deg);
+    transform: scale3d(0.95, 0.95, 0.95) rotate3d(0, 0, 1, -10deg);
   }
 
   30%,

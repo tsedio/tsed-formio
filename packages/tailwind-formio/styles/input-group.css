@@ -1,21 +1,32 @@
 .input-group {
-  @apply flex relative flex-wrap items-stretch w-full shadow-sm rounded;
+  @apply flex relative flex-wrap items-stretch w-full shadow-formio-xs rounded-formio-sm;
   > .choices {
     @apply flex-1 mb-0;
   }
 }
 
-.input-group > .form-control:not([type=hidden]),
+.input-group > .form-control:not([type="hidden"]),
 .input-group > .form-control-plaintext,
 .input-group > .custom-select,
 .input-group > .custom-file {
-  @apply relative mb-0 mt-0 shadow-none;
+  /* `.form-control` is `w-full`: share the row with the prepend/append addons instead of wrapping below them. */
+  @apply relative flex-auto w-[1%] min-w-0 mb-0 mt-0 shadow-none;
+}
 
-  + .form-control,
-  + .custom-select,
-  + .custom-file {
-    @apply -m-px;
-  }
+/* Written flat: nested under the selector list above, the rule would get the specificity of its most specific branch (:is()). */
+.input-group > .form-control:not([type="hidden"]) + .form-control,
+.input-group > .form-control:not([type="hidden"]) + .custom-select,
+.input-group > .form-control:not([type="hidden"]) + .custom-file,
+.input-group > .form-control-plaintext + .form-control,
+.input-group > .form-control-plaintext + .custom-select,
+.input-group > .form-control-plaintext + .custom-file,
+.input-group > .custom-select + .form-control,
+.input-group > .custom-select + .custom-select,
+.input-group > .custom-select + .custom-file,
+.input-group > .custom-file + .form-control,
+.input-group > .custom-file + .custom-select,
+.input-group > .custom-file + .custom-file {
+  @apply -m-px;
 }
 
 .input-group > .form-control:focus,
@@ -46,8 +57,8 @@
   }
 }
 
-.input-group > [type=hidden]:first-child ~ .form-control {
-  @apply rounded-l-md;
+.input-group > [type="hidden"]:first-child ~ .form-control {
+  @apply rounded-l-formio-md;
 }
 
 .input-group > .custom-file {
@@ -92,7 +103,9 @@
 }
 
 .input-group-text {
-  @apply flex items-center py-1 px-3 m-0 text-base font-normal text-gray-700 text-center whitespace-nowrap bg-gray-200 border-solid border-1 border-gray-300 rounded-md;
+  @apply flex items-center m-0 text-base font-normal text-formio-gray-700 text-center whitespace-nowrap bg-formio-gray-200 border-solid border-1 border-formio-gray-300 rounded-formio-md;
+  padding-inline: calc(var(--formio-spacing) * 3);
+  padding-block: var(--formio-spacing);
 
   input[type="radio"],
   input[type="checkbox"] {

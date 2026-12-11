@@ -79,13 +79,13 @@ function NamedFormAccess({ name, form, submissions, options, onChange, onSubmit,
         options={options}
       />
 
-      <button disabled={!isValid} className={"mt-5 btn btn-primary"} onClick={onSubmit}>
+      <button disabled={!isValid} className={"form-access-submit btn btn-primary"} onClick={onSubmit}>
         Save access
       </button>
 
       {children}
 
-      <div className={"alert alert-warning mt-5"}>
+      <div className={"alert alert-warning form-access-alert"}>
         Elevated permissions allow users to access and modify other user's entities. Assign with caution.
       </div>
     </>
@@ -98,7 +98,7 @@ export function FormAccess(props: PropsWithChildren<FormAccessProps>) {
   return (
     <div>
       {props.children}
-      <div className={"flex mb-5"}>
+      <div className={"flex form-access-row"}>
         <Card label={"Manage submission access"} className={"flex-1"}>
           <NamedFormAccess
             name={"submissionAccess"}
@@ -111,12 +111,12 @@ export function FormAccess(props: PropsWithChildren<FormAccessProps>) {
             {props.children}
           </NamedFormAccess>
         </Card>
-        <div className={"w-1/4 pl-4"}>
+        <div className={"w-1/4 form-access-help"}>
           <Card label={"About Submission Data Permissions"}>
             <p>Submission Data Permissions allow you to control who can create, view, and modify form submission data.</p>
 
-            <ul className={"mt-5 pl-7 list-disc"}>
-              <li className={"pb-2"}>
+            <ul className={"form-access-list list-disc"}>
+              <li className={"form-access-list-item"}>
                 <strong>Own Permissions</strong> - These permissions apply if the user is the original creator of the submission data and is
                 listed as the owner of the submission in submission.owner. This allows users to create and edit their own submission data
                 without seeing other user's data.
@@ -128,14 +128,14 @@ export function FormAccess(props: PropsWithChildren<FormAccessProps>) {
           </Card>
         </div>
       </div>
-      <div className={"flex mb-5"}>
+      <div className={"flex form-access-row"}>
         <Card label={`Manage ${type} definition access`} className={"flex-1"}>
           <NamedFormAccess name={"access"} form={form} submissions={submissions} onChange={onChange} onSubmit={onSubmit} options={options}>
             {props.children}
           </NamedFormAccess>
         </Card>
 
-        <div className={"w-1/4 pl-4"}>
+        <div className={"w-1/4 form-access-help"}>
           <Card label={"About Form Definition Access"}>
             <p>These permissions allow you to give access to a single form's JSON definition so they can render the form.</p>
 

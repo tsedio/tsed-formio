@@ -3,7 +3,8 @@
   display: inline-block;
 }
 
-[class^="icon-"], [class*=" icon-"] {
+[class^="icon-"],
+[class*=" icon-"] {
   font-weight: normal;
   font-style: normal;
   font-variant: normal;
@@ -17,7 +18,8 @@
 
 .bx-question-mark[ref="tooltip"],
 .icon-circle-question-mark[ref="tooltip"] {
-  @apply rounded-full ml-2 text-xs relative;
+  @apply rounded-formio-full text-xs relative;
+  margin-left: calc(var(--formio-spacing) * 2);
   top: 1px;
   width: 14px;
   height: 14px;
@@ -25,9 +27,8 @@
   text-align: center;
 }
 .icon-circle-question-mark[ref="tooltip"] {
-  @apply text-gray-400;
-
+  @apply text-formio-gray-400;
 }
-.bx-question-mark[ref="tooltip"]{
-  @apply bg-gray-400;
+.bx-question-mark[ref="tooltip"] {
+  @apply bg-formio-gray-400;
 }

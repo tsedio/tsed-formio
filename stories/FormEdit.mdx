@@ -1,7 +1,7 @@
-import {Canvas, Meta} from '@storybook/addon-docs/blocks'
-import * as FormEditStories from '../packages/react-formio/src/organisms/form/builder/FormEdit.stories'
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as FormEditStories from "../packages/react-formio/src/organisms/form/builder/FormEdit.stories";
 
-<Meta title="Documentation/Form Edit"/>
+<Meta title='Documentation/Form Edit' />
 
 <style>
   {`
@@ -14,7 +14,6 @@ import * as FormEditStories from '../packages/react-formio/src/organisms/form/bu
   `}
 </style>
 
-
 # FormEdit
 
 The [FormEdit](/story/reactformio-formedit--sandbox) component wraps
@@ -24,16 +23,15 @@ adds the title, display, name and path fields at the top along with a save butto
 ## Props
 
 | Name       | Type   | Default             | Description                                                     |
-|------------|--------|---------------------|-----------------------------------------------------------------|
+| ---------- | ------ | ------------------- | --------------------------------------------------------------- |
 | `form`     | object | `{display: 'form'}` | The form definition of the exiting form that is to be modified. |
 | `options`  | object | `{}`                | The options to be passed to FormBuilder                         |
 | `saveText` | string | `''`                | The string that will be displayed in the save-button            |
 
-
 ## Event Props
 
 | Name       | Parameters | Description                                                                            |
-|------------|------------|----------------------------------------------------------------------------------------|
+| ---------- | ---------- | -------------------------------------------------------------------------------------- |
 | `onSubmit` | form       | Called when the save button is pressed. Will pass the form definition to the callback. |
 
 ## Example

@@ -1,8 +1,12 @@
 .breadcrumb {
-  @apply flex flex-wrap items-center py-2 px-4 mb-4 list-none rounded;
+  @apply flex flex-wrap items-center list-none rounded-formio-sm;
+  margin-bottom: calc(var(--formio-spacing) * 4);
+  padding-inline: calc(var(--formio-spacing) * 4);
+  padding-block: calc(var(--formio-spacing) * 2);
 
   .badge {
-    @apply inline-flex items-center my-1;
+    @apply inline-flex items-center;
+    margin-block: var(--formio-spacing);
   }
 
   .breadcrumb-item {
@@ -17,15 +21,16 @@
 .breadcrumb-item {
   /* The separator between breadcrumbs (by default, a forward-slash: "/") */
   + .breadcrumb-item {
-    @apply pl-2;
+    padding-left: calc(var(--formio-spacing) * 2);
 
     &::before {
-      @apply inline-block pr-2 text-secondary;
+      @apply inline-block text-formio-secondary;
+      padding-right: calc(var(--formio-spacing) * 2);
       content: ">";
     }
   }
 
   &.active {
-    @apply text-gray-600;
+    @apply text-formio-gray-600;
   }
 }

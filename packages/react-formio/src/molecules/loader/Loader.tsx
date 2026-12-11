@@ -12,7 +12,7 @@ export interface LoaderProps extends ComponentPropsWithoutRef<"div"> {
 
 export function Loader({
   isActive,
-  color = "text-primary",
+  color = "text-formio-primary",
   icon = "loader",
   iconset,
   className = "",
@@ -22,7 +22,10 @@ export function Loader({
     return (
       <div
         {...props}
-        className={clsx("opacity-85 z-20 flex items-center justify-center p-5 absolute top-0 right-0 left-0 bottom-0 bg-white", className)}
+        className={clsx(
+          "opacity-85 z-20 flex items-center justify-center loader-overlay absolute top-0 right-0 left-0 bottom-0 bg-white",
+          className
+        )}
       >
         <Icon data-testid={`icon_${icon}`} className={clsx("text-8xl", color)} iconset={iconset} name={icon} spinning={true} />
       </div>

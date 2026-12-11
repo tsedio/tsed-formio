@@ -1,7 +1,12 @@
-import {Canvas, Meta} from '@storybook/addon-docs/blocks'
-import {BasicUsageWithForm, BasicUsageWithSrc, CustomValidation, ParentRerenders} from '../packages/react-formio/src/organisms/form/Form.stories'
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import {
+  BasicUsageWithForm,
+  BasicUsageWithSrc,
+  CustomValidation,
+  ParentRerenders
+} from "../packages/react-formio/src/organisms/form/Form.stories";
 
-<Meta title="Documentation/Form"/>
+<Meta title='Documentation/Form' />
 
 <style>
   {`
@@ -23,33 +28,34 @@ definition and optionally a `url` prop with the location of the form.
 
 ## Props
 
-| Name                | Type   | Description |
-|---------------------|--------|-------------|
-| `src`               | url    | The src of the form definition. This is commonly from a form.io server. When using src, the form will automatically submit the data to that url as well. |
-| `url`               | url    | The url of the form definition. The form will not be loaded from this url and the submission will not be saved here either. This is used for file upload, oauth and other components or actions that need to know where the server is. Use this in connection with `form`. |
-| `form`              | object | Instead of loading a form from the `src` url, you can preload the form definition and pass it in with the `form` prop. You should also set `url` if you are using any advanced components like file upload or oauth. Compared by content: the form is only recreated when the schema really changes. |
-| `submission`        | object | Controlled submission data. You can either load a previous submission or create a submission with some pre-filled data. If you do not provide a submission the form will initialize an empty submission using default values from the form. Re-applied only when its content changes (see [Re-renders and controlled data](#re-renders-and-controlled-data)). |
-| `defaultSubmission` | object | Initial submission data, applied once when the form is created. Later changes are ignored, so the user's input is never overwritten. |
-| `options`           | object | An options object that can pass options to the formio.js Form that is rendered. You can set options such as `readOnly`, `noAlerts` or `hide`. There are [many options to be found in the formio.js library](https://github.com/formio/formio.js/wiki/Form-Renderer#options). Compared by content, except functions and class instances (hooks, event emitters…). |
-| `onAsyncSubmit`     | function | Async action run on submit (e.g. save to your API). Resolve with the saved submission, or throw to display errors. Can be added or removed at any time. |
+| Name                | Type     | Description                                                                                                                                                                                                                                                                                                                                                      |
+| ------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src`               | url      | The src of the form definition. This is commonly from a form.io server. When using src, the form will automatically submit the data to that url as well.                                                                                                                                                                                                         |
+| `url`               | url      | The url of the form definition. The form will not be loaded from this url and the submission will not be saved here either. This is used for file upload, oauth and other components or actions that need to know where the server is. Use this in connection with `form`.                                                                                       |
+| `form`              | object   | Instead of loading a form from the `src` url, you can preload the form definition and pass it in with the `form` prop. You should also set `url` if you are using any advanced components like file upload or oauth. Compared by content: the form is only recreated when the schema really changes.                                                             |
+| `submission`        | object   | Controlled submission data. You can either load a previous submission or create a submission with some pre-filled data. If you do not provide a submission the form will initialize an empty submission using default values from the form. Re-applied only when its content changes (see [Re-renders and controlled data](#re-renders-and-controlled-data)).    |
+| `defaultSubmission` | object   | Initial submission data, applied once when the form is created. Later changes are ignored, so the user's input is never overwritten.                                                                                                                                                                                                                             |
+| `options`           | object   | An options object that can pass options to the formio.js Form that is rendered. You can set options such as `readOnly`, `noAlerts` or `hide`. There are [many options to be found in the formio.js library](https://github.com/formio/formio.js/wiki/Form-Renderer#options). Compared by content, except functions and class instances (hooks, event emitters…). |
+| `onAsyncSubmit`     | function | Async action run on submit (e.g. save to your API). Resolve with the saved submission, or throw to display errors. Can be added or removed at any time.                                                                                                                                                                                                          |
 
 ## Examples
+
 ### Basic usage
+
 ```tsx
 import React from "react";
 import ReactDOM from "react-dom";
 import { Form } from "@tsed/react-formio";
 
 ReactDOM.render(
-   <Form form={{ display: "form", components: [/**/] }} onChange={(schema) => console.log(schema)} />,
-   document.getElementById("builder")
+  <Form form={{ display: "form", components: [/**/] }} onChange={(schema) => console.log(schema)} />,
+  document.getElementById("builder")
 );
 ```
 
 Will render:
 
-<Canvas of={BasicUsageWithForm}/>
-
+<Canvas of={BasicUsageWithForm} />
 
 ### With src
 
@@ -60,15 +66,12 @@ import React from "react";
 import ReactDOM from "react-dom";
 import { Form } from "@tsed/react-formio";
 
-ReactDOM.render(
-  <Form src="https://example.form.io/example" onSubmit={console.log} />,
-  document.getElementById("example")
-);
+ReactDOM.render(<Form src='https://example.form.io/example' onSubmit={console.log} />, document.getElementById("example"));
 ```
 
 Will render:
 
-<Canvas of={BasicUsageWithSrc}/>
+<Canvas of={BasicUsageWithSrc} />
 
 ### Custom Validation
 
@@ -77,13 +80,12 @@ Give `Form` a `src` property and render:
 ```tsx
 import React from "react";
 import ReactDOM from "react-dom";
-import {Form, SubmissionType} from "@tsed/react-formio";
+import { Form, SubmissionType } from "@tsed/react-formio";
 import httpClient from "./httpClient";
 
 interface MyFormData {
   title: string;
 }
-
 
 const form = {
   display: "form",
@@ -124,11 +126,9 @@ ReactDOM.render(
 
 Will render:
 
-<Canvas of={CustomValidation}/>
+<Canvas of={CustomValidation} />
 
 > Clic on the Submit button to see the error.
-
-
 
 ## Re-renders and controlled data
 
@@ -149,13 +149,13 @@ Will render:
 Use `defaultSubmission` when you only need initial values:
 
 ```tsx
-import {Form} from "@tsed/react-formio/organisms/form/Form";
+import { Form } from "@tsed/react-formio/organisms/form/Form";
 
-export function EditUser({user}: {user: User}) {
+export function EditUser({ user }: { user: User }) {
   return (
     <Form
-      form={{display: "form", components: [/* ... */]}}
-      defaultSubmission={{data: user}}
+      form={{ display: "form", components: [/* ... */] }}
+      defaultSubmission={{ data: user }}
       onSubmit={(submission) => save(submission.data)}
     />
   );
@@ -167,19 +167,13 @@ export function EditUser({user}: {user: User}) {
 Use `submission` when the parent owns the data. Feeding `onChange` back into `submission` is safe: the echo is ignored.
 
 ```tsx
-import {useState} from "react";
-import {Form} from "@tsed/react-formio/organisms/form/Form";
+import { useState } from "react";
+import { Form } from "@tsed/react-formio/organisms/form/Form";
 
-export function EditUser({form}: {form: FormType}) {
-  const [data, setData] = useState({firstName: "John"});
+export function EditUser({ form }: { form: FormType }) {
+  const [data, setData] = useState({ firstName: "John" });
 
-  return (
-    <Form
-      form={form}
-      submission={{data}}
-      onChange={(changed) => setData(changed.data)}
-    />
-  );
+  return <Form form={form} submission={{ data }} onChange={(changed) => setData(changed.data)} />;
 }
 ```
 
@@ -201,18 +195,19 @@ const instanceRef = useRef<Webform>();
 The parent below re-renders every second and passes `form`, `options` and `submission` as inline literals. Type in the
 field: the value is kept.
 
-<Canvas of={ParentRerenders}/>
+<Canvas of={ParentRerenders} />
 
 ## Events
+
 ### onFormReady
 
 A callback function that gets called when the form has rendered. It is useful for accessing the underlying @formio/js Webform instance.
 It runs once per instance: again only when the form is recreated (schema, options or `url` change, or a new `key`).
 
 ```tsx
-import {Webform, Form} from "@tsed/react-formio";
+import { Webform, Form } from "@tsed/react-formio";
 
-<Form onFormReady={(instance: Webform) => console.log(instance)} />
+<Form onFormReady={(instance: Webform) => console.log(instance)} />;
 ```
 
 ### onSubmit
@@ -220,7 +215,7 @@ import {Webform, Form} from "@tsed/react-formio";
 A callback function that gets called when the submission has started. If `src` is not a Form.io server URL, this will be the final submit event.
 
 ```tsx
-import {Form, SubmissionType} from "@tsed/react-formio";
+import { Form, SubmissionType } from "@tsed/react-formio";
 
 <Form onSubmit={(submission: SubmissionType, saved?: boolean) => console.log(submission)} />;
 ```
@@ -232,16 +227,16 @@ complete the submission, or throw to display the errors in the form. It can be a
 mounted; without it, your own `options.hooks.customValidation` (if any) runs instead.
 
 ```tsx
-import {Form, SubmissionType} from "@tsed/react-formio";
+import { Form, SubmissionType } from "@tsed/react-formio";
 
 <Form
   form={form}
   onAsyncSubmit={async (submission: SubmissionType) => {
     const saved = await httpClient.post("/api/users", submission.data);
 
-    return {...submission, data: saved};
+    return { ...submission, data: saved };
   }}
-/>
+/>;
 ```
 
 ### onCancelSubmit
@@ -249,9 +244,9 @@ import {Form, SubmissionType} from "@tsed/react-formio";
 A callback function that gets called when the submission has been canceled.
 
 ```tsx
-import {Form} from "@tsed/react-formio";
+import { Form } from "@tsed/react-formio";
 
-<Form onCancelSubmit={() => console.log("Submission canceled")} />
+<Form onCancelSubmit={() => console.log("Submission canceled")} />;
 ```
 
 ### onSubmitDone
@@ -259,9 +254,9 @@ import {Form} from "@tsed/react-formio";
 A callback function that gets called when the submission has successfully been made to the server. This will only fire if `src` is set to a Form.io server URL.
 
 ```tsx
-import {Form} from "@tsed/react-formio";
+import { Form } from "@tsed/react-formio";
 
-<Form onSubmitDone={() => console.log("Submission done")} />
+<Form onSubmitDone={() => console.log("Submission done")} />;
 ```
 
 ### onChange
@@ -269,9 +264,9 @@ import {Form} from "@tsed/react-formio";
 A callback function that gets called when a value in the submission has changed.
 
 ```tsx
-import {Form,ChangedSubmission} from "@tsed/react-formio";
+import { Form, ChangedSubmission } from "@tsed/react-formio";
 
-<Form onChange={(value: ChangedSubmission, flags: any, modified: any) => console.log(value)} />
+<Form onChange={(value: ChangedSubmission, flags: any, modified: any) => console.log(value)} />;
 ```
 
 ### onComponentChange
@@ -279,9 +274,9 @@ import {Form,ChangedSubmission} from "@tsed/react-formio";
 A callback function that gets called when a specific component changes.
 
 ```tsx
-import {ComponentType, Webform, Form} from "@tsed/react-formio";
+import { ComponentType, Webform, Form } from "@tsed/react-formio";
 
-<Form onComponentChange={(changed: { instance: Webform; component: ComponentType; value: any; flags: any}) => console.log(changed)} />
+<Form onComponentChange={(changed: { instance: Webform; component: ComponentType; value: any; flags: any }) => console.log(changed)} />;
 ```
 
 ### onError
@@ -289,18 +284,19 @@ import {ComponentType, Webform, Form} from "@tsed/react-formio";
 A callback function that gets called when an error occurs during submission (e.g. a validation error).
 
 ```tsx
-import {Form, EventError} from "@tsed/react-formio";
+import { Form, EventError } from "@tsed/react-formio";
 
-<Form onError={(error: EventError | false) => console.log(error)} />
+<Form onError={(error: EventError | false) => console.log(error)} />;
 ```
 
 ### onRender
+
 A callback function that gets called when the form is finished rendering. `param` will depend on the form and display type.
 
 ```tsx
-import {Form} from "@tsed/react-formio";
+import { Form } from "@tsed/react-formio";
 
-<Form onRender={(param: any) => console.log(param)} />
+<Form onRender={(param: any) => console.log(param)} />;
 ```
 
 ### onCustomEvent
@@ -308,9 +304,9 @@ import {Form} from "@tsed/react-formio";
 A callback function that gets called when a custom event is triggered.
 
 ```tsx
-import {ComponentType, Form} from "@tsed/react-formio";
+import { ComponentType, Form } from "@tsed/react-formio";
 
-<Form onCustomEvent={(event: { type: string; component: ComponentType; data: JSON; event?: Event; }) => console.log(event)} />;
+<Form onCustomEvent={(event: { type: string; component: ComponentType; data: JSON; event?: Event }) => console.log(event)} />;
 ```
 
 ### onPrevPage
@@ -318,9 +314,9 @@ import {ComponentType, Form} from "@tsed/react-formio";
 A callback function for Wizard forms that gets called when the "Previous" button is pressed.
 
 ```tsx
-import {Form, SubmissionType} from "@tsed/react-formio";
+import { Form, SubmissionType } from "@tsed/react-formio";
 
-<Form onPrevPage={(page: number, submission: SubmissionType) => console.log(page)} />
+<Form onPrevPage={(page: number, submission: SubmissionType) => console.log(page)} />;
 ```
 
 ### onNextPage
@@ -328,18 +324,17 @@ import {Form, SubmissionType} from "@tsed/react-formio";
 A callback function for Wizard forms that gets called when the "Next" button is pressed.
 
 ```tsx
-import {Form, SubmissionType} from "@tsed/react-formio";
+import { Form, SubmissionType } from "@tsed/react-formio";
 
-<Form onNextPage={(page: number, submission: SubmissionType) => console.log(page)} />
+<Form onNextPage={(page: number, submission: SubmissionType) => console.log(page)} />;
 ```
 
 ### otherEvents
 
 A "catch-all" prop for subscribing to other events (for a complete list, see [our documentation](https://help.form.io/developers/form-development/form-renderer#form-events)).
 
-
 ```tsx
-import {Form, ComponentType} from "@tsed/react-formio";
+import { Form, ComponentType } from "@tsed/react-formio";
 
-<Form onCustomEvent={(event: { type: string; component: ComponentType; data: JSON; event?: Event; }) => console.log(event)} />;
+<Form onCustomEvent={(event: { type: string; component: ComponentType; data: JSON; event?: Event }) => console.log(event)} />;
 ```

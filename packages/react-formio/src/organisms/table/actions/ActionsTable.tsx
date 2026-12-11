@@ -36,7 +36,7 @@ export function ActionsTable({ availableActions = [], onAddAction = noop, ...pro
           options={[{ label: t("Select an action"), value: "" }].concat(availableActions)}
           onChange={(_, action) => setAction(action)}
         />
-        <div className={"pl-3"}>
+        <div className={"actions-table-add"}>
           <button
             data-testid={"action-table-add"}
             disabled={currentAction === ""}
@@ -44,7 +44,7 @@ export function ActionsTable({ availableActions = [], onAddAction = noop, ...pro
             onClick={() => currentAction && onAddAction(currentAction)}
             type={"submit"}
           >
-            <i className={clsx(iconClass(undefined, "plus"), "mr-1")} /> {t("Add action")}
+            <i className={clsx(iconClass(undefined, "plus"), "formio-icon-label")} /> {t("Add action")}
           </button>
         </div>
       </div>

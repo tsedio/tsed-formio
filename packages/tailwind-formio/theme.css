@@ -1,0 +1,302 @@
+/*
+ * Tailwind CSS v4 theme for @tsed/tailwind-formio.
+ *
+ * Usage (in your main stylesheet):
+ *
+ *   @import "tailwindcss";
+ *   @import "@tsed/tailwind-formio/theme.css";
+ *   @source "../node_modules/@tsed/react-formio";
+ *   @import "@tsed/tailwind-formio/styles/index.css";
+ *
+ * Map the `--formio-*` tokens below to your design system on `:root`, for example `--formio-color-primary-600`.
+ */
+
+/* Form.io templates shipped with this package */
+@source "./src/templates";
+
+/* Dark mode is driven by a `dark` class on a parent element */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens of the Form.io styles, templates and react-formio components.
+ * Override them on `:root` (or on any parent element) to map Form.io to your own design system,
+ * for example `--formio-color-primary: var(--color-brand);`.
+ * They are declared outside `@theme`, so they never replace a token of your theme.
+ */
+@layer theme {
+  :root,
+  :host {
+    --formio-spacing: 0.25rem;
+    --formio-font-family: "Source Sans Pro", sans-serif;
+    --formio-color-primary: hsla(208, 100%, 43%, 1);
+    --formio-color-primary-50: hsla(208, 100%, 91%, 1);
+    --formio-color-primary-100: hsla(208, 100%, 83%, 1);
+    --formio-color-primary-200: hsla(208, 100%, 75%, 1);
+    --formio-color-primary-300: hsla(208, 100%, 67%, 1);
+    --formio-color-primary-400: hsla(208, 100%, 59%, 1);
+    --formio-color-primary-500: hsla(208, 100%, 51%, 1);
+    --formio-color-primary-600: hsla(208, 100%, 43%, 1);
+    --formio-color-primary-700: hsla(208, 100%, 35%, 1);
+    --formio-color-primary-800: hsla(208, 100%, 27%, 1);
+    --formio-color-primary-900: hsla(208, 100%, 19%, 1);
+
+    --formio-color-secondary: hsla(190, 81%, 42%, 1);
+    --formio-color-secondary-50: hsla(190, 81%, 90%, 1);
+    --formio-color-secondary-100: hsla(190, 81%, 82%, 1);
+    --formio-color-secondary-200: hsla(190, 81%, 74%, 1);
+    --formio-color-secondary-300: hsla(190, 81%, 66%, 1);
+    --formio-color-secondary-400: hsla(190, 81%, 58%, 1);
+    --formio-color-secondary-500: hsla(190, 81%, 50%, 1);
+    --formio-color-secondary-600: hsla(190, 81%, 42%, 1);
+    --formio-color-secondary-700: hsla(190, 81%, 34%, 1);
+    --formio-color-secondary-800: hsla(190, 81%, 28%, 1);
+    --formio-color-secondary-900: hsla(190, 81%, 20%, 1);
+
+    --formio-color-gray-50: #f9fafb;
+    --formio-color-gray-100: #f3f4f6;
+    --formio-color-gray-200: #e5e7eb;
+    --formio-color-gray-300: #d1d5db;
+    --formio-color-gray-400: #9ca3af;
+    --formio-color-gray-500: #6b7280;
+    --formio-color-gray-600: #4b5563;
+    --formio-color-gray-700: #374151;
+    --formio-color-gray-800: #1f2937;
+    --formio-color-gray-900: #111827;
+    --formio-color-gray-950: #030712;
+    --formio-color-gray-darker: #504747;
+
+    --formio-color-danger-50: #fef2f2;
+    --formio-color-danger-100: #fee2e2;
+    --formio-color-danger-200: #fecaca;
+    --formio-color-danger-300: #fca5a5;
+    --formio-color-danger-400: #f87171;
+    --formio-color-danger-500: #ef4444;
+    --formio-color-danger-600: #dc2626;
+    --formio-color-danger-700: #b91c1c;
+    --formio-color-danger-800: #991b1b;
+    --formio-color-danger-900: #7f1d1d;
+    --formio-color-danger-950: #450a0a;
+
+    --formio-color-success-50: #f0fdf4;
+    --formio-color-success-100: #dcfce7;
+    --formio-color-success-200: #bbf7d0;
+    --formio-color-success-300: #86efac;
+    --formio-color-success-400: #4ade80;
+    --formio-color-success-500: #22c55e;
+    --formio-color-success-600: #16a34a;
+    --formio-color-success-700: #15803d;
+    --formio-color-success-800: #166534;
+    --formio-color-success-900: #14532d;
+    --formio-color-success-950: #052e16;
+
+    --formio-color-warning-50: #fefce8;
+    --formio-color-warning-100: #fef9c3;
+    --formio-color-warning-200: #fef08a;
+    --formio-color-warning-300: #fde047;
+    --formio-color-warning-400: #facc15;
+    --formio-color-warning-500: #eab308;
+    --formio-color-warning-600: #ca8a04;
+    --formio-color-warning-700: #a16207;
+    --formio-color-warning-800: #854d0e;
+    --formio-color-warning-900: #713f12;
+    --formio-color-warning-950: #422006;
+
+    --formio-color-info-50: #eff6ff;
+    --formio-color-info-100: #dbeafe;
+    --formio-color-info-200: #bfdbfe;
+    --formio-color-info-300: #93c5fd;
+    --formio-color-info-400: #60a5fa;
+    --formio-color-info-500: #3b82f6;
+    --formio-color-info-600: #2563eb;
+    --formio-color-info-700: #1d4ed8;
+    --formio-color-info-800: #1e40af;
+    --formio-color-info-900: #1e3a8a;
+    --formio-color-info-950: #172554;
+
+    --formio-radius-xs: 0.125rem;
+    --formio-radius-sm: 0.25rem;
+    --formio-radius-md: 0.375rem;
+    --formio-radius-full: 100%;
+
+    --formio-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    --formio-shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --formio-shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    --formio-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --formio-shadow-inner: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
+  }
+}
+
+/*
+ * Utilities used by the styles and the templates (`bg-formio-gray-100`, `rounded-formio-sm`, `shadow-formio-sm`…).
+ * `inline` makes them read the `--formio-*` variables, under their own `formio` name:
+ * they do not replace any color, radius or shadow of your theme.
+ */
+@theme inline {
+  --color-formio-primary: var(--formio-color-primary);
+  --color-formio-primary-50: var(--formio-color-primary-50);
+  --color-formio-primary-100: var(--formio-color-primary-100);
+  --color-formio-primary-200: var(--formio-color-primary-200);
+  --color-formio-primary-300: var(--formio-color-primary-300);
+  --color-formio-primary-400: var(--formio-color-primary-400);
+  --color-formio-primary-500: var(--formio-color-primary-500);
+  --color-formio-primary-600: var(--formio-color-primary-600);
+  --color-formio-primary-700: var(--formio-color-primary-700);
+  --color-formio-primary-800: var(--formio-color-primary-800);
+  --color-formio-primary-900: var(--formio-color-primary-900);
+  --color-formio-secondary: var(--formio-color-secondary);
+  --color-formio-secondary-50: var(--formio-color-secondary-50);
+  --color-formio-secondary-100: var(--formio-color-secondary-100);
+  --color-formio-secondary-200: var(--formio-color-secondary-200);
+  --color-formio-secondary-300: var(--formio-color-secondary-300);
+  --color-formio-secondary-400: var(--formio-color-secondary-400);
+  --color-formio-secondary-500: var(--formio-color-secondary-500);
+  --color-formio-secondary-600: var(--formio-color-secondary-600);
+  --color-formio-secondary-700: var(--formio-color-secondary-700);
+  --color-formio-secondary-800: var(--formio-color-secondary-800);
+  --color-formio-secondary-900: var(--formio-color-secondary-900);
+  --color-formio-gray-50: var(--formio-color-gray-50);
+  --color-formio-gray-100: var(--formio-color-gray-100);
+  --color-formio-gray-200: var(--formio-color-gray-200);
+  --color-formio-gray-300: var(--formio-color-gray-300);
+  --color-formio-gray-400: var(--formio-color-gray-400);
+  --color-formio-gray-500: var(--formio-color-gray-500);
+  --color-formio-gray-600: var(--formio-color-gray-600);
+  --color-formio-gray-700: var(--formio-color-gray-700);
+  --color-formio-gray-800: var(--formio-color-gray-800);
+  --color-formio-gray-900: var(--formio-color-gray-900);
+  --color-formio-gray-950: var(--formio-color-gray-950);
+  --color-formio-gray-darker: var(--formio-color-gray-darker);
+  --color-formio-danger-50: var(--formio-color-danger-50);
+  --color-formio-danger-100: var(--formio-color-danger-100);
+  --color-formio-danger-200: var(--formio-color-danger-200);
+  --color-formio-danger-300: var(--formio-color-danger-300);
+  --color-formio-danger-400: var(--formio-color-danger-400);
+  --color-formio-danger-500: var(--formio-color-danger-500);
+  --color-formio-danger-600: var(--formio-color-danger-600);
+  --color-formio-danger-700: var(--formio-color-danger-700);
+  --color-formio-danger-800: var(--formio-color-danger-800);
+  --color-formio-danger-900: var(--formio-color-danger-900);
+  --color-formio-danger-950: var(--formio-color-danger-950);
+  --color-formio-success-50: var(--formio-color-success-50);
+  --color-formio-success-100: var(--formio-color-success-100);
+  --color-formio-success-200: var(--formio-color-success-200);
+  --color-formio-success-300: var(--formio-color-success-300);
+  --color-formio-success-400: var(--formio-color-success-400);
+  --color-formio-success-500: var(--formio-color-success-500);
+  --color-formio-success-600: var(--formio-color-success-600);
+  --color-formio-success-700: var(--formio-color-success-700);
+  --color-formio-success-800: var(--formio-color-success-800);
+  --color-formio-success-900: var(--formio-color-success-900);
+  --color-formio-success-950: var(--formio-color-success-950);
+  --color-formio-warning-50: var(--formio-color-warning-50);
+  --color-formio-warning-100: var(--formio-color-warning-100);
+  --color-formio-warning-200: var(--formio-color-warning-200);
+  --color-formio-warning-300: var(--formio-color-warning-300);
+  --color-formio-warning-400: var(--formio-color-warning-400);
+  --color-formio-warning-500: var(--formio-color-warning-500);
+  --color-formio-warning-600: var(--formio-color-warning-600);
+  --color-formio-warning-700: var(--formio-color-warning-700);
+  --color-formio-warning-800: var(--formio-color-warning-800);
+  --color-formio-warning-900: var(--formio-color-warning-900);
+  --color-formio-warning-950: var(--formio-color-warning-950);
+  --color-formio-info-50: var(--formio-color-info-50);
+  --color-formio-info-100: var(--formio-color-info-100);
+  --color-formio-info-200: var(--formio-color-info-200);
+  --color-formio-info-300: var(--formio-color-info-300);
+  --color-formio-info-400: var(--formio-color-info-400);
+  --color-formio-info-500: var(--formio-color-info-500);
+  --color-formio-info-600: var(--formio-color-info-600);
+  --color-formio-info-700: var(--formio-color-info-700);
+  --color-formio-info-800: var(--formio-color-info-800);
+  --color-formio-info-900: var(--formio-color-info-900);
+  --color-formio-info-950: var(--formio-color-info-950);
+  --radius-formio-xs: var(--formio-radius-xs);
+  --radius-formio-sm: var(--formio-radius-sm);
+  --radius-formio-md: var(--formio-radius-md);
+  --radius-formio-full: var(--formio-radius-full);
+  --shadow-formio: var(--formio-shadow);
+  --shadow-formio-xs: var(--formio-shadow-xs);
+  --shadow-formio-sm: var(--formio-shadow-sm);
+  --shadow-formio-md: var(--formio-shadow-md);
+  --shadow-formio-inner: var(--formio-shadow-inner);
+}
+
+@theme {
+  --text-micro: 0.5rem;
+  --text-xxs: 0.625rem;
+  --text-md: 1.125rem;
+  --font-weight-hairline: 100;
+  --width-arrow: 0.8rem;
+  --height-arrow: 0.4rem;
+  --min-width-site: 18.75rem;
+  --min-width-input-mini: 17.5rem;
+  --min-width-input-small: 31.25rem;
+  --min-width-input-medium: 36.3125rem;
+  --min-width-input-large: 61.45rem;
+  --min-width-button-mini: 5.5rem;
+  --min-width-button-small: 7rem;
+  --min-width-button-medium: 9.875rem;
+  --min-width-button-large: 10rem;
+  --max-width-site-mini: 17.5rem;
+  --max-width-site-small: 31.25rem;
+  --max-width-site-medium: 43.75rem;
+  --max-width-site-large: 56.25rem;
+  --max-width-site: 73.75rem;
+}
+
+/* Tailwind v4 maps `flex-2` to `flex: 2`, the theme expects the v3 values */
+@utility flex-2 {
+  flex: 2 2 0%;
+}
+
+@utility flex-3 {
+  flex: 3 3 0%;
+}
+
+/*
+ * Tailwind v3 defaults the templates were designed with, and the Form.io font.
+ * v4 uses `currentColor` for borders, a 50% current color for placeholders and a default cursor for buttons.
+ * Scoped to the Form.io forms, builders and dialogs and to the react-formio components,
+ * so they do not change the rest of the page.
+ */
+@layer base {
+  :where(
+    .formio-form,
+    .formbuilder,
+    .formio-dialog,
+    .formio-dialog-overlay,
+    .form-edit-container,
+    .table-group,
+    .pagination-group,
+    .tw-tabs,
+    .card,
+    .alert,
+    .btn,
+    .badge,
+    .form-group,
+    .input-group,
+    .form-control,
+    .choices
+  ) {
+    font-family: var(--formio-font-family);
+
+    &,
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+      border-color: var(--formio-color-gray-200, currentcolor);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: var(--formio-color-gray-400);
+    }
+
+    button:not(:disabled),
+    [role="button"]:not(:disabled) {
+      cursor: pointer;
+    }
+  }
+}

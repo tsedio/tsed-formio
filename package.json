@@ -1,6 +1,6 @@
 {
   "name": "@tsed/root",
-  "version": "3.0.3",
+  "version": "4.0.0-rc.3",
   "description": "",
   "author": "Romain Lenzotti",
   "private": true,
@@ -18,8 +18,8 @@
     "configure": "monorepo ci configure",
     "pretest": "yarn playwright install",
     "test": "vitest run --coverage",
-    "lint": "eslint",
-    "lint:fix": "eslint",
+    "lint": "oxlint && oxfmt --check",
+    "lint:fix": "oxlint --fix && oxfmt",
     "build": "monorepo build --verbose",
     "publish": "monorepo publish --dry-run",
     "start": "lerna run start --stream --parallel",
@@ -36,7 +36,8 @@
     "docs:dev": "cd docs && yarn docs:dev",
     "docs:build": "cd docs && yarn docs:build",
     "docs:check-links": "node docs/scripts/check-storybook-links.mjs",
-    "website:build": "yarn storybook:build && yarn docs:build && yarn docs:check-links && node docs/scripts/assemble-website.mjs"
+    "website:build": "yarn storybook:build && yarn docs:build && yarn docs:check-links && node docs/scripts/assemble-website.mjs",
+    "format": "oxfmt"
   },
   "dependencies": {
     "@formio/js": "^5.3.1",
@@ -79,11 +80,12 @@
     "@storybook/react-vite": "10.3.5",
     "@swc/core": "^1.2.208",
     "@swc/jest": "^0.2.21",
+    "@tailwindcss/vite": "4.3.3",
     "@testing-library/dom": "10.4.0",
     "@testing-library/jest-dom": "6.5.0",
     "@testing-library/react": "16.1.0",
     "@testing-library/user-event": "14.5.2",
-    "@tsed/monorepo-utils": "3.0.0",
+    "@tsed/monorepo-utils": "3.3.5",
     "@types/ejs": "^3.0.5",
     "@types/jest": "27.0.2",
     "@types/lodash": "4.14.168",
@@ -91,23 +93,14 @@
     "@types/react-dnd": "3.0.2",
     "@types/react-dnd-html5-backend": "3.0.2",
     "@types/semver": "^7",
-    "@typescript-eslint/eslint-plugin": "8.18.2",
-    "@typescript-eslint/parser": "8.18.2",
     "@vitejs/plugin-react": "^4.3.4",
     "@vitest/browser": "3.2.4",
     "@vitest/coverage-v8": "3.2.4",
-    "autoprefixer": "^10.4.7",
     "camelcase": "6.3.0",
     "chromatic": "13.3.0",
     "cross-env": "7.0.3",
     "eslint": "9.17.0",
-    "eslint-config-prettier": "9.1.0",
-    "eslint-plugin-jsx-a11y": "6.10.2",
-    "eslint-plugin-prettier": "5.2.1",
-    "eslint-plugin-react": "7.37.3",
-    "eslint-plugin-react-hooks": "5.1.0",
     "eslint-plugin-simple-import-sort": "12.1.1",
-    "eslint-plugin-storybook": "10.3.5",
     "eslint-plugin-testing-library": "7.1.1",
     "eslint-plugin-workspaces": "0.10.1",
     "fs-extra": "10.1.0",
@@ -118,11 +111,10 @@
     "markdown-to-jsx": "^7.7.13",
     "msw": "^2.11.1",
     "msw-storybook-addon": "^2.0.6",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
     "playwright": "1.49.1",
     "postcss": "8.4.49",
-    "postcss-nested": "7.0.2",
-    "postcss-normalize": "13.0.1",
-    "prettier": "3.4.2",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "remark-gfm": "^4.0.1",
@@ -132,6 +124,7 @@
     "semantic-release-slack-bot": "4.0.2",
     "semver": "^7.7.3",
     "storybook": "10.3.5",
+    "tailwindcss": "4.3.3",
     "typescript": "5.7.2",
     "uuid": "^11.0.5",
     "vite": "7.1.5",
@@ -149,14 +142,16 @@
   "monorepo": {
     "productionBranch": "master",
     "developBranch": "master",
-    "npmAccess": "public"
+    "npmAccess": "public",
+    "trustedPublishing": true
   },
   "packageManager": "yarn@4.1.1",
   "browserslist": {
     "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
+      "chrome >= 111",
+      "edge >= 111",
+      "firefox >= 128",
+      "safari >= 16.4"
     ],
     "development": [
       "last 1 chrome version",
@@ -165,11 +160,12 @@
     ]
   },
   "lint-staged": {
-    "**/*.{tsx,ts,js,jsx}": [
-      "eslint --fix"
+    "**/*.{tsx,ts,js,jsx,mjs,cjs}": [
+      "oxlint --fix",
+      "oxfmt --no-error-on-unmatched-pattern"
     ],
     "**/*.{json,md,yml,yaml}": [
-      "prettier --write"
+      "oxfmt --no-error-on-unmatched-pattern"
     ]
   },
   "msw": {

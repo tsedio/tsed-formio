@@ -9,7 +9,7 @@
     </div>
   {% } %}
   {% if (ctx.childNodes && ctx.childNodes.length) { %}
-    <ul ref="childNodes" class="tree__node-children list-group grid grid-cols-12 gap-4">
+    <ul ref="childNodes" class="tree__node-children list-group grid grid-cols-12 formio-grid">
       {{ ctx.childNodes.join('') }}
     </ul>
   {% } %}
