@@ -1,7 +1,8 @@
 .btn {
   @apply text-primary bg-transparent border-solid border-1 border-transparent transition-colors ease-linear duration-300 rounded-sm font-bold text-center inline-flex justify-center items-center;
   padding-inline: calc(var(--formio-spacing) * 5);
-  padding-block: calc(var(--formio-spacing) * 2);
+  /* 38px tall, like `input.form-control` and `select.form-control` */
+  padding-block: calc(var(--formio-spacing) * 1.5);
   text-decoration: none;
   user-select: none;
 

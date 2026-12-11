@@ -5,7 +5,8 @@
 .page-link {
   @apply relative block leading-normal -ml-px text-primary bg-white border-1 border-solid border-gray-300;
   padding-inline: calc(var(--formio-spacing) * 3);
-  padding-block: calc(var(--formio-spacing) * 2);
+  /* 38px tall, like the page size select next to it */
+  padding-block: calc(var(--formio-spacing) * 1.5);
 
   &:hover {
     @apply z-2 text-secondary no-underline bg-gray-200 border-gray-300;
