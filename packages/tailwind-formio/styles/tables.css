@@ -122,6 +122,15 @@
 }
 
 .table-group .pagination-group {
-  @apply border-t-1 border-gray-300 dark:border-gray-700;
   padding: calc(var(--formio-spacing) * 3);
+}
+
+/* The footer draws the top border so it spans the full width, not only the width of the pagination and the actions bar */
+.table-group .table-group-footer:has(.pagination-group) {
+  @apply border-t-1 border-gray-300 dark:border-gray-700;
+}
+
+/* An empty table already ends with the bottom border of its header */
+.table-group-body:has(tbody:empty) + .table-group-footer {
+  border-top-width: 0;
 }
