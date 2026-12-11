@@ -54,7 +54,7 @@ export function Pagination(props: PaginationProps) {
   const PaginationButton = getComponent<typeof DefaultPaginationButton>("PaginationButton");
 
   return (
-    <nav aria-label='Page navigation' className={clsx("pagination-group", className)}>
+    <nav aria-label='Page navigation' className={clsx("pagination-group pagination-nav", className)}>
       <ul className='pagination pagination-group-item'>
         <li className={clsx("page-item", !canPreviousPage && "disabled")}>
           <PaginationButton disabled={!canPreviousPage} onClick={() => onClickPreviousPage()}>

@@ -2,9 +2,9 @@
  * Spacing of the elements rendered by the Form.io templates and the react-formio components.
  * They use `--formio-spacing` instead of the Tailwind spacing utilities,
  * so the layout does not depend on the `--spacing` of the consumer's theme.
- * Declared in the utilities layer, where the utilities they replace were.
+ * Declared in the components layer so a utility passed by the consumer (e.g. `className="gap-3"`) still overrides them.
  */
-@layer utilities {
+@layer components {
   .formio-grid {
     gap: calc(var(--formio-spacing) * 4);
   }
@@ -133,7 +133,7 @@
   .form-views-panel-top {
     padding-top: calc(var(--formio-spacing) * 3);
   }
-  .pagination-group {
+  .pagination-nav {
     margin-bottom: calc(var(--formio-spacing) * -3);
   }
   .pagination-group-item {

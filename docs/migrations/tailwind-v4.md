@@ -131,7 +131,8 @@ scale (for example `--spacing: calc(1rem / 16)`) does not change the forms, the 
 - Override `--formio-spacing` on `:root` to make the forms denser or looser.
 - `--spacing-30` and `--spacing-32` are no longer part of the theme: `p-30`, `w-32`… follow your spacing scale.
 - The elements rendered by the templates and the components carry named classes (`formio-grid`, `formio-actions`,
-  `pagination-group-item`…) instead of spacing utilities. They are declared in `styles/layout.css`.
+  `pagination-group-item`…) instead of spacing utilities. They are declared in `@layer components` in
+  `styles/layout.css`, so a utility passed through `className` (`gap-3`, `p-0`…) still overrides them.
 
 ## Visual differences to check
 
