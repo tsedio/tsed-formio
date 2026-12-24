@@ -175,6 +175,32 @@ describe("formAccess.utils", () => {
         ]
       });
     });
+    it("should keep the access types the screen does not edit", () => {
+      const submissions: SubmissionAccessType = {
+        access: { data: { read_all: ["role1"] } },
+        submissionAccess: { data: { read_own: ["role2"] } }
+      };
+      const originalForm: FormType = {
+        _id: "id",
+        components: [],
+        access: [
+          { roles: ["old"], type: "read_all" },
+          { roles: ["role3"], type: "team_read" }
+        ],
+        submissionAccess: [{ roles: ["role4"], type: "team_write" }]
+      };
+
+      const newForm = submissionsToDataAccess(originalForm, submissions);
+
+      expect(newForm.access).toEqual([
+        { roles: ["role1"], type: "read_all" },
+        { roles: ["role3"], type: "team_read" }
+      ]);
+      expect(newForm.submissionAccess).toEqual([
+        { roles: ["role2"], type: "read_own" },
+        { roles: ["role4"], type: "team_write" }
+      ]);
+    });
   });
 
   describe("updateSubmissions()", () => {
