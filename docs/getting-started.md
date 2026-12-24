@@ -33,7 +33,7 @@ npm-compatible packaging system such as [Vite](https://vite.dev/), [webpack](htt
 
 
 ```sh
-npm install @formio/js --save // Install formiojs since it is a peerDependency
+npm install @formio/js choices.js --save // peer dependencies, shared with your application
 npm install @tsed/react-formio react-table --save
 ```
 
