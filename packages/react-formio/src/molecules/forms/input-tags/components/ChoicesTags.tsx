@@ -1,6 +1,6 @@
 import Choices from "choices.js";
+import isEqual from "lodash/isEqual";
 import { useEffect, useRef } from "react";
-import { useDebouncedCallback } from "use-debounce";
 
 import { registerComponent } from "../../../../registries/components";
 import { cleanFormControlProps } from "../../form-control/FormControl";
@@ -10,18 +10,18 @@ export function useChoiceTags<Data = string>(props: InputTagsProps<Data>) {
   const { value, onChange, name = "", delimiter, customProperties, ...otherProps } = props;
   const ref = useRef<HTMLInputElement | null>(null);
   const instanceRef = useRef<Choices | null>(null);
+  // Listeners are added once: they read the latest name and onChange from this ref
+  const latest = useRef({ name, onChange });
+  latest.current = { name, onChange };
+  // Choices fires addItem/removeItem for programmatic changes too: ignore them while syncing `value`
+  const syncing = useRef(false);
 
-  const onAdd = useDebouncedCallback((add: Data) => {
-    const values = ((value || []) as Data[]).concat(add);
-
-    onChange?.(name, [...values]);
-  }, 100);
-
-  const onDelete = useDebouncedCallback((remove: Data) => {
-    const values = (value || []).filter((v) => v !== remove);
-
-    onChange?.(name, [...values]);
-  });
+  const sync = (instance: Choices, values: Data[] = []) => {
+    syncing.current = true;
+    instance.removeActiveItems();
+    instance.setValue(values as string[]);
+    syncing.current = false;
+  };
 
   useEffect(() => {
     if (ref.current) {
@@ -33,17 +33,19 @@ export function useChoiceTags<Data = string>(props: InputTagsProps<Data>) {
         removeItemButton: true
       });
 
-      instance.setValue((value || []) as string[]);
+      sync(instance, value);
 
       instanceRef.current = instance;
 
-      instance.passedElement.element.addEventListener("addItem", (event) => {
-        onAdd((event.target as any).value as Data);
-      });
+      // The event only carries the added or removed item: send the whole list the instance holds
+      const emit = () => {
+        if (!syncing.current) {
+          latest.current.onChange?.(latest.current.name, instance.getValue(true) as Data[]);
+        }
+      };
 
-      instance.passedElement.element.addEventListener("removeItem", (event) => {
-        onDelete((event.target as any).value as Data);
-      });
+      instance.passedElement.element.addEventListener("addItem", emit);
+      instance.passedElement.element.addEventListener("removeItem", emit);
     }
 
     return () => {
@@ -52,6 +54,14 @@ export function useChoiceTags<Data = string>(props: InputTagsProps<Data>) {
       }
     };
   }, [delimiter]);
+
+  useEffect(() => {
+    const instance = instanceRef.current;
+
+    if (instance && !isEqual(instance.getValue(true), value || [])) {
+      sync(instance, value);
+    }
+  }, [value]);
 
   return {
     otherProps: {

@@ -90,11 +90,16 @@ export function dataAccessToSubmissions(form: Partial<FormType>, formAccess: For
   };
 }
 
+// Access types the screen does not edit (e.g. team_read) are kept as they are
+function mergeAccess(current: Access[] = [], data: AccessRolesType): any[] {
+  return [...hashToAccess(data), ...cloneDeep(current).filter(({ type }) => !(type in data))];
+}
+
 export function submissionsToDataAccess(form: Partial<FormType>, submissions: SubmissionAccessType): Partial<FormType> {
   return {
     ...cloneDeep(form),
-    access: hashToAccess(submissions.access.data),
-    submissionAccess: hashToAccess(submissions.submissionAccess.data)
+    access: mergeAccess(form.access as Access[], submissions.access.data),
+    submissionAccess: mergeAccess(form.submissionAccess as Access[], submissions.submissionAccess.data)
   };
 }
 

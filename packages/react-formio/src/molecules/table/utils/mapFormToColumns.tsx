@@ -74,16 +74,15 @@ export function mapFormToColumns<Data = any>({
       }
 
       const mappedVariant = MAP_FILTER_TYPES[component.type as keyof typeof MAP_FILTER_TYPES] || "text";
-      const filter = column?.meta?.filter?.variant ? column.meta.filter : { variant: mappedVariant };
-
+      // The kept column overrides the computed values one key at a time, so `meta: { format }` keeps the type and filter
       return columnHelper.accessor(componentColumnKey as any, {
-        header: (component.label || component.title || component.key)?.replace(/:/, ""),
+        ...(column || {}),
+        header: column?.header ?? (component.label || component.title || component.key)?.replace(/:/, ""),
         meta: {
           type: (MAP_TYPES[component.type as keyof typeof MAP_TYPES] || component.type) as any,
-          filter,
-          ...(column?.meta || {})
-        },
-        ...(column || {})
+          ...(column?.meta || {}),
+          filter: { ...column?.meta?.filter, variant: column?.meta?.filter?.variant ?? mappedVariant } as any
+        }
       });
     });
 

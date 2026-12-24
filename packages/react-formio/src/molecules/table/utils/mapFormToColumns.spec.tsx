@@ -88,6 +88,28 @@ describe("mapFormToColumns", () => {
     expect(column.cell).toBe(DefaultDateCell);
   });
 
+  it("should keep the computed type and filter when a kept column only sets some meta keys", () => {
+    const form = {
+      components: [
+        { type: "datetime", key: "createdAt", label: "Created at", tableView: true },
+        { type: "number", key: "age", label: "Age", tableView: true }
+      ]
+    } as any;
+
+    const [date, age] = mapFormToColumns({
+      form: form,
+      columns: [
+        { accessorKey: "data.createdAt", meta: { format: "LL" } } as any,
+        { id: "age", meta: { filter: { disabled: true } } } as any
+      ]
+    }) as any[];
+
+    expect(date.header).toEqual("Created at");
+    expect(date.meta).toMatchObject({ type: "date", format: "LL", filter: { variant: "text" } });
+    expect(date.cell).toBe(DefaultDateCell);
+    expect(age.meta).toMatchObject({ type: "number", filter: { variant: "range", disabled: true } });
+  });
+
   it("should dedupe columns when a kept column matches a mapped accessor key", () => {
     const form = {
       components: [
