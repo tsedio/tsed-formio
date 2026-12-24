@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+
 import type { FormType, SubmissionType } from "../../../interfaces";
 import type { JSONRecord } from "../../../interfaces/JSONRecord";
 import { Table, type TableProps } from "../../../molecules/table/Table";
@@ -8,7 +10,8 @@ export type SubmissionsTableProps<Data extends object = JSONRecord> = Omit<Table
 };
 
 export function SubmissionsTable<Data extends object = JSONRecord>({ form, ...props }: SubmissionsTableProps<Data>) {
-  const columns: any[] | undefined = form && mapFormToColumns({ form: form });
+  // No columns while the form is still loading
+  const columns = useMemo(() => (form ? mapFormToColumns({ form }) : []), [form]);
 
-  return <Table {...(props as any)} columns={columns!} />;
+  return <Table {...(props as any)} columns={columns} />;
 }
