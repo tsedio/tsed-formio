@@ -45,12 +45,12 @@ export function callbackOnCreateTemplates(
 
       // Keep this markup aligned with Choices defaults: attributes below are required by the library.
       return strToEl(
-        `<div class="${classes}" aria-label="${escapeForTemplate(true, data.label)}"
-          data-select-text="${escapeForTemplate(true, itemSelectText)}"
+        `<div class="${classes}" aria-label="${escapeForTemplate(false, data.label)}"
+          data-select-text="${escapeForTemplate(false, itemSelectText)}"
           data-choice
           ${data.disabled ? 'data-choice-disabled aria-disabled="true"' : "data-choice-selectable"}
           data-id="${data.id}"
-          data-value="${escapeForTemplate(true, String(data.value))}"
+          data-value="${escapeForTemplate(false, String(data.value))}"
           ${data.groupId > 0 ? 'role="treeitem"' : 'role="option"'}>
           ${label}
         </div>`

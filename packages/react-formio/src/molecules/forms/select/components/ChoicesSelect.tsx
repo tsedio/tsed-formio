@@ -71,7 +71,7 @@ export function useChoices({
   useEffect(() => {
     if (!choicesRef.current) {
       const {
-        allowHTML = true,
+        allowHTML = false,
         silent = true,
         removeItemButton = true,
         shouldSort = false,
