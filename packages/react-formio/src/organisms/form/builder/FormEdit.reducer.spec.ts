@@ -100,8 +100,23 @@ describe("FormEdit.reducer", () => {
     expect(afterRedo.future).toHaveLength(0);
   });
 
+  it("reset: restores a new (unsaved) form without crashing", () => {
+    const state0 = initState();
+    const state1 = reducer(state0, { type: "formChange", value: { title: "Foo" } });
+
+    const reset = reducer(state1, { type: "reset" });
+
+    expect(reset.current).toEqual(state0.original);
+  });
+
+  it("formChange: a partial value keeps the fields changed before it", () => {
+    const state1 = reducer(initState(), { type: "formChange", value: { title: "Renamed" } });
+    const state2 = reducer(state1, { type: "formChange", value: { components: [{ key: "a" }] } });
+
+    expect(state2.current).toMatchObject({ title: "Renamed", name: "renamed", components: [{ key: "a" }] });
+  });
+
   it("reset: restores original form and adds current to past", () => {
-    // Ensure current has an _id so reset doesn't try to derive name/path from undefined action value
     const state0 = initState({ ...baseForm(), _id: "123" } as any);
     const state1 = reducer(state0, { type: "formChange", value: { title: "Changed" } });
 

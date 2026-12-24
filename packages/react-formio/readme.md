@@ -91,7 +91,7 @@ npm-compatible packaging system such as [Browserify](http://browserify.org/) or
 [webpack](http://webpack.github.io/).
 
 ```bash
-npm install @formio/js @tsed/react-formio react-table --save
+npm install @formio/js choices.js @tsed/react-formio react-table --save
 ```
 
 ## Usage

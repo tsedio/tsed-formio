@@ -27,8 +27,8 @@ export const reducer = (state: FormEditState, { type, value }: any): FormEditSta
 
   const update = (newValue: any): any => {
     if (newValue.title !== state.current.title && !state.current._id) {
-      newValue.name = camelCase(value.title);
-      newValue.path = camelCase(value.title).toLowerCase();
+      newValue.name = camelCase(newValue.title);
+      newValue.path = camelCase(newValue.title).toLowerCase();
     }
 
     return {

@@ -23,7 +23,7 @@ const EVENTS = [
 
 const EVENTS_CHANGE = ["addComponent", "saveComponent", "updateComponent", "removeComponent"];
 
-async function createBuilder(el: Element, { components = [], display, options, onChange, events = {} }: any): Promise<FormioFormBuilder> {
+async function createBuilder(el: Element, { components = [], display, options, onChange, eventsRef }: any): Promise<FormioFormBuilder> {
   const form = {
     display,
     components: [...components]
@@ -33,7 +33,8 @@ async function createBuilder(el: Element, { components = [], display, options, o
 
   const handleEvent = (event: string) => {
     return (...args: any[]) => {
-      events[event] && events[event](...args);
+      // "addComponent" is passed as the onAddComponent prop
+      eventsRef.current[`on${event[0].toUpperCase()}${event.slice(1)}`]?.(...args);
 
       if (EVENTS_CHANGE.includes(event)) {
         onChange(builder.form.components);
@@ -82,6 +83,11 @@ export function useFormBuilder({ components, display, options = {}, onBuilderRea
   const builderRef = useRef<FormioFormBuilder | null>(null);
   const [currentComponents, setCurrentComponents] = useState<ComponentType[]>(cloneDeep(components));
   const events = Object.fromEntries(Object.entries(props).filter(([key]) => key.startsWith("on")));
+  // The builder is created once and keeps its listeners: they must call the latest onChange, not the first one
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
+  const eventsRef = useRef(events);
+  eventsRef.current = events;
 
   useEffect(() => {
     async function initializeBuilder() {
@@ -95,7 +101,7 @@ export function useFormBuilder({ components, display, options = {}, onBuilderRea
         options: { ...options },
         components: cloneDeep(components),
         onChange: handleComponentsChange,
-        events
+        eventsRef
       });
 
       onBuilderReady && onBuilderReady(builderRef.current);
@@ -118,7 +124,7 @@ export function useFormBuilder({ components, display, options = {}, onBuilderRea
           options: { ...options },
           components: cloneDeep(components),
           onChange: handleComponentsChange,
-          events
+          eventsRef
         })
           .then((builder) => {
             builderRef.current = builder;
@@ -142,7 +148,7 @@ export function useFormBuilder({ components, display, options = {}, onBuilderRea
 
   const handleComponentsChange = (newComponents: ComponentType[]) => {
     setCurrentComponents(newComponents);
-    onChange && onChange(newComponents);
+    onChangeRef.current?.(newComponents);
   };
   return renderElement;
 }

@@ -8,6 +8,10 @@ import { defineConfig } from "vite";
 import dts from "vite-plugin-dts";
 import { resolve } from "node:path";
 
+import pkg from "./package.json" with { type: "json" };
+
+const externals = [...Object.keys(pkg.dependencies), ...Object.keys(pkg.peerDependencies), "@formio/core", "@tsed"];
+
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
@@ -33,21 +37,8 @@ export default defineConfig({
     },
     copyPublicDir: false,
     rollupOptions: {
-      external: [
-        "@formio/choices.js",
-        "@tanstack/react-table",
-        "formiojs",
-        "react",
-        "react-dom",
-        "react/jsx-runtime",
-        "react-select",
-        "react-dnd",
-        "react-dnd-html5-backend",
-        "react-table",
-        /formiojs\/.*/,
-        /@tsed\/.*/,
-        "tooltip.js"
-      ],
+      // Every dependency and peer dependency (and its subpaths) stays external, so consumers share one copy of @formio/js
+      external: (id) => externals.some((name) => id === name || id.startsWith(`${name}/`)),
       plugins: [preserveDirectives() as any],
       input: Object.fromEntries(
         globbySync("src/**/*.{ts,tsx}", {

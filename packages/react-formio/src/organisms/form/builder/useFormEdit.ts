@@ -2,7 +2,7 @@ import cloneDeep from "lodash/cloneDeep";
 import { useEffect, useReducer } from "react";
 
 import type { FormType } from "../../../interfaces";
-import { createInitialState, hasChanged, reducer } from "./FormEdit.reducer";
+import { createInitialState, reducer } from "./FormEdit.reducer";
 
 export interface UseFormEditHookProps extends Record<string, unknown> {
   form?: Partial<FormType>;
@@ -33,18 +33,16 @@ export function useFormEdit(props: UseFormEditHookProps) {
     }
   }, [props.form]);
 
-  const formChange = (newForm: Partial<FormType>) => {
-    if (hasChanged(current, { ...current, ...newForm })) {
-      dispatchFormAction({ type: "formChange", value: newForm });
-    }
-  };
+  // Only dispatch: the reducer merges into its own latest state and ignores no-op changes,
+  // so callbacks captured by the builder on its first render never write back a stale form.
+  const formChange = (newForm: Partial<FormType>) => dispatchFormAction({ type: "formChange", value: newForm });
 
   const redo = () => dispatchFormAction({ type: "redo" });
   const undo = () => dispatchFormAction({ type: "undo" });
   const reset = () => dispatchFormAction({ type: "reset" });
 
   const setChange = (path: string | undefined, value: any) => {
-    formChange({ ...current, [path!]: value });
+    formChange({ [path!]: value });
   };
 
   return {

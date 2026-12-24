@@ -82,7 +82,7 @@ Each implementation is registered when its module is imported (`components/HtmlS
 Plus the [FormControl](/components/form-control) props (`label`, `description`, `before`, `after`, `size`,
 `className`, ...).
 
-With Choices.js, the library sets `allowHTML: true`, `removeItemButton: true`, `shouldSort: false` and
+With Choices.js, the library sets `allowHTML: false` (option labels are escaped; set it to `true` only for trusted labels), `removeItemButton: true`, `shouldSort: false` and
 `itemSelectText: ""` by default; all of them can be overridden through `customProperties`.
 
 ### Options
