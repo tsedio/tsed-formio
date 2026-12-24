@@ -82,6 +82,9 @@ export function useFormBuilder({ components, display, options = {}, onBuilderRea
   const builderRef = useRef<FormioFormBuilder | null>(null);
   const [currentComponents, setCurrentComponents] = useState<ComponentType[]>(cloneDeep(components));
   const events = Object.fromEntries(Object.entries(props).filter(([key]) => key.startsWith("on")));
+  // The builder is created once and keeps its listeners: they must call the latest onChange, not the first one
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
 
   useEffect(() => {
     async function initializeBuilder() {
@@ -142,7 +145,7 @@ export function useFormBuilder({ components, display, options = {}, onBuilderRea
 
   const handleComponentsChange = (newComponents: ComponentType[]) => {
     setCurrentComponents(newComponents);
-    onChange && onChange(newComponents);
+    onChangeRef.current?.(newComponents);
   };
   return renderElement;
 }
